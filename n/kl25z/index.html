@@ -1,0 +1,1665 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>KL25Z notları</title><style>:root{--bg:#f7f6f2;--fg:#1c1e22;--mut:#5c6370;--card:#ffffff;--line:#dcd8cf;--acc:#0b5fbd;--acc2:#e4eefa;--code:#f0eee8;--warn:#9a3d06;--warnbg:#fdeedd;--ok:#146c36;--okbg:#e3f3e8;--th:#ebe9e3;--hit:#fff1a8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141619;--fg:#e3e5e9;--mut:#9ba2ad;--card:#1c1f23;--line:#30353c;--acc:#71b2ff;--acc2:#1b2a3c;--code:#23272d;--warn:#ffb27a;--warnbg:#3a2616;--ok:#82d9a3;--okbg:#162e1e;--th:#262a30;--hit:#5a4b12}}
+:root[data-theme="dark"]{--bg:#141619;--fg:#e3e5e9;--mut:#9ba2ad;--card:#1c1f23;--line:#30353c;--acc:#71b2ff;--acc2:#1b2a3c;--code:#23272d;--warn:#ffb27a;--warnbg:#3a2616;--ok:#82d9a3;--okbg:#162e1e;--th:#262a30;--hit:#5a4b12}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+header.top{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 16px 6px}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;max-width:1440px;margin:0 auto}
+h1{font-size:18px;margin:0 10px 0 0;white-space:nowrap}
+#q{flex:1;min-width:170px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg);font:inherit}
+#cnt{font-size:12px;color:var(--mut);min-width:60px}
+button.tb{font:inherit;font-size:12.5px;padding:5px 9px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg);cursor:pointer}
+nav.toc{max-width:1440px;margin:6px auto 0;display:flex;flex-wrap:wrap;gap:2px 12px;font-size:12.5px}
+nav.toc a{color:var(--acc);text-decoration:none;white-space:nowrap}
+nav.toc a:hover{text-decoration:underline}
+main{max-width:1440px;margin:0 auto;padding:6px 16px 80px}
+section{margin-top:14px}
+h2{font-size:17px;margin:16px 0 8px;padding-bottom:4px;border-bottom:2px solid var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:10px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 12px;min-width:0}
+.card h3{font-size:14.5px;margin:0 0 6px;line-height:1.3}
+.wide{grid-column:1/-1}
+pre{position:relative;background:var(--code);border-radius:6px;padding:7px 10px;margin:6px 0;overflow-x:auto;font:12.5px/1.42 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;tab-size:4}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;font-size:12.5px}
+:not(pre)>code{background:var(--code);padding:0 3px;border-radius:3px;overflow-wrap:anywhere}
+.tw{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:4px 0}
+th,td{border:1px solid var(--line);padding:3px 6px;text-align:left;vertical-align:top}
+th{background:var(--th);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pg{display:inline-block;font-size:11.5px;line-height:1.5;color:var(--acc);background:var(--acc2);padding:0 6px;border-radius:9px;white-space:nowrap}
+.chk{display:inline-block;font-size:11.5px;line-height:1.5;color:var(--warn);background:var(--warnbg);padding:0 6px;border-radius:9px;font-weight:600;white-space:nowrap}
+.ok{display:inline-block;font-size:11.5px;line-height:1.5;color:var(--ok);background:var(--okbg);padding:0 6px;border-radius:9px;font-weight:600;white-space:nowrap}
+.note{color:var(--mut);font-size:12.5px;margin:4px 0}
+.warn{background:var(--warnbg);border-left:3px solid var(--warn);padding:5px 8px;border-radius:4px;margin:6px 0;font-size:13px}
+.tip{background:var(--okbg);border-left:3px solid var(--ok);padding:5px 8px;border-radius:4px;margin:6px 0;font-size:13px}
+.f{font-weight:600}
+ul,ol{margin:4px 0;padding-left:20px}
+li{margin:2px 0}
+details{margin:6px 0}
+details>summary{cursor:pointer;color:var(--acc);font-size:13px}
+.copy{position:absolute;top:4px;right:4px;font:11px system-ui,sans-serif;padding:1px 6px;border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:4px;cursor:pointer;opacity:0}
+pre:hover .copy,.copy:focus{opacity:1}
+@media (hover:none){.copy{opacity:.7}}
+.card a{overflow-wrap:anywhere}
+mark{background:var(--hit);color:inherit}
+.kbd{font-size:11px;border:1px solid var(--line);border-radius:3px;padding:0 4px;color:var(--mut)}
+@media (max-width:640px){body{font-size:13.5px}h1{font-size:16px}header.top{padding:6px 16px}nav.toc{font-size:12px}html{scroll-padding-top:170px}}
+</style></head><body><header class="top">
+ <div class="bar">
+  <h1>KL25Z — register notları</h1>
+  <input id="q" type="search" placeholder="Filtre: ISFR, LDVAL, CnSC, POT2, LED6, IRQC…" autocomplete="off" spellcheck="false" aria-label="Filtre">
+  <span id="cnt"></span>
+  <button class="tb" id="th" type="button" title="Tema">Tema: oto</button>
+ </div>
+ <nav class="toc">
+  <a href="#basla"><b>Sıfırdan başla</b></a><a href="#b-tablo"><b>Görev → kod</b></a><a href="#saat">Saatler</a><a href="#tarif">Hızlı tarifler</a><a href="#formul">Formüller &amp; tablolar</a><a href="#sayfa">Kılavuz sayfaları</a><a href="#reg">Register kartları</a><a href="#kart">Kart pinleri</a><a href="#ornek">Çözülmüş örnekler</a><a href="#demo">Demo özetleri</a><a href="#hata">Sık hatalar</a><a href="#link">Bağlantılar</a><a href="/media/notes/kl25p80m48sf0rm.pdf" target="_blank"><b>Kılavuz PDF ↗</b></a>
+ </nav>
+</header>
+<main>
+
+<!-- ================================================================ SIFIRDAN -->
+<section id="basla">
+<h2>Sıfırdan başla — hiç bilmeyen için adım adım</h2>
+<div class="grid">
+
+<div class="card wide" id="b-akis">
+<h3>Ne yapacaksın? (5 adım)</h3>
+<ol>
+<li><b>Sana bir C dosyası verilecek.</b> Program neredeyse hazır. Eksik yerler <code>//TASK 1</code>, <code>//TASK 2</code>… yorumlarının hemen altında: ya boş satır ya da <code>??</code>. Senin işin sadece oraya bir-iki satır yazmak. Geri kalan koda dokunma.</li>
+<li><b>Her TASK yorumunu oku.</b> İçinde üç şey var: ne istendiği (İngilizce bir cümle), kaç puan olduğu ve <code>refman page: NNN</code>. O sayı, üstteki <b>Kılavuz PDF</b>'te bakman gereken sayfa (adresin sonuna <code>#page=NNN</code> yazınca doğrudan açılır).</li>
+<li><b>Aşağıdaki “Görev cümlesi → kod” tablosunda</b> görevin cümlesine en çok benzeyen satırı bul. Kodu kopyala (her kutunun sağ üstünde “panoya al” var), pin numarasını ya da sayıyı kendi görevine göre değiştir.</li>
+<li><b>Derle, karta yükle, dene</b> (aşağıdaki “Projeyi çalıştır” kartı). Her TASK'tan sonra bir kez derle: derlenmeyen dosya bütün puanları yakar.</li>
+<li><b>Hoca gelince her satırı savun.</b> “Savunma cümleleri” kartındaki İngilizce kalıpları kullan: hangi register, hangi alan, hangi değer, neden.</li>
+</ol>
+<div class="tip"><b>Strateji:</b> Puan görev başına 2-3. Geçmek için en az 5 puan lazım. Önce en kolayları yap: <b>flag temizleme</b>, <b>LED yak/söndür</b>, <b>UART'ta TE/RE açma</b>, <b>hesap soruları</b> (SBR, timer periyodu). Bunlar tek satır ve neredeyse her sınavda var. Takıldığın görevi boş bırak, sonra dön.</div>
+<div class="warn"><b>Emin olmadığın satırı derlemeyi bozacak şekilde bırakma.</b> Hata veriyorsa başına <code>//</code> koy (yorum satırı yapar), diğer görevler çalışmaya devam etsin.</div>
+</div>
+
+<div class="card wide" id="b-calistir">
+<h3>Projeyi çalıştır — Eclipse ile derle, Ozone ile karta yükle</h3>
+<p>Laboratuvarda iki program var: <b>Eclipse</b> (kodu yazıp derlediğin yer) ve <b>SEGGER Ozone</b> (derlenen programı karta yükleyip çalıştıran hata ayıklayıcı). Menü adları bilgisayara göre biraz farklı olabilir. Programı nasıl çalıştıracağını asistana sormak serbest: <i>“Where should I put the file and how do I build and run it?”</i></p>
+<div class="tw"><table>
+<thead><tr><th>Adım</th><th>Ne yapacaksın</th></tr></thead>
+<tbody>
+<tr><td>1. Projeyi aç</td><td>Eclipse'te proje büyük ihtimalle açık gelir. Değilse: <b>File → Import → General → Existing Projects into Workspace</b> → proje klasörünü (<code>mkl25z4_template</code>) seç → Finish.</td></tr>
+<tr><td>2. Dosyayı yerleştir</td><td>Sınav dosyası projede hazır gelmiyorsa <code>src/</code> klasörüne kopyala (Project Explorer'da <code>src</code>'ye sürükle-bırak). Şablondaki <code>main.c</code>'nin <code>main</code>'i “weak” tanımlı: senin dosyandaki <code>main</code> onu otomatik ezer, <code>main.c</code>'yi silme.</td></tr>
+<tr><td>3. Tek dosya derlensin</td><td>Projede <code>main</code> içeren <b>sadece bir</b> dosya derlemeye dahil olmalı. Demo dosyaları zaten hariç (Project Explorer'da üstü çizili/soluk görünür). Bir dosyayı dahil etmek ya da çıkarmak için: dosyaya sağ tık → <b>Resource Configurations → Exclude from Build…</b> → kutu işaretli = hariç, işaretsiz = dahil.</td></tr>
+<tr><td>4. Derle</td><td>Üstteki <b>çekiç</b> simgesi ya da <span class="kbd">Ctrl</span>+<span class="kbd">B</span>. Alttaki <b>Console</b>'da <code>Build Finished</code> ve <code>0 errors</code> görmelisin. Hata varsa <b>Problems</b> sekmesine bak: dosya adı ve satır numarası yazar. Çoğu hata eksik <code>;</code>, yanlış yazılmış makro adı ya da kapanmamış parantezdir.</td></tr>
+<tr><td>5. Ozone'u aç</td><td>Proje klasöründeki <code>ozone/ozone_start.bat</code>'a çift tıkla. Ozone, derlenmiş programı (<code>build/mkl25z4_template.elf</code>) kendisi açar. Kart USB ile bağlı olmalı.</td></tr>
+<tr><td>6. Karta yükle ve çalıştır</td><td>Ozone'da <b>Debug → Download &amp; Reset Program</b> (sol üstteki yeşil güç/oynat simgesi). Program başta durur; <b>Debug → Continue</b> (oynat ▶ simgesi) ile çalıştır.</td></tr>
+<tr><td>7. Kodu değiştirdin mi?</td><td>Eclipse'te tekrar derle (<span class="kbd">Ctrl</span>+<span class="kbd">B</span>). Ozone dosyanın değiştiğini söyleyip yeniden yüklemek isteyip istemediğini sorar → <b>Yes</b>. Sonra tekrar Download &amp; Reset → Continue.</td></tr>
+<tr><td>8. UART'ı denemek</td><td>Görev seri porttan karakter gönderip alıyorsa: bilgisayarda bir terminal programı aç (PuTTY / Tera Term / Eclipse Terminal), kartın <b>COM</b> portunu seç, hızı koddaki baud'a ayarla (ör. 115200 ya da 9600), <b>8 data bit, no parity, 1 stop bit (8N1)</b>. Örneğin <code>1</code>'e basınca LED yanmalı.</td></tr>
+<tr><td>Dokunma</td><td><code>wdog_init(...)</code> ve döngüdeki <code>wdog_refresh();</code> watchdog için. Silersen kart kendini sürekli resetler.</td></tr>
+</tbody></table></div>
+</div>
+
+<div class="card wide" id="b-c">
+<h3>C'de bir register satırı nasıl kurulur — bilmen gereken her şey</h3>
+<p><b>Register</b> = çipin içinde bir donanımı (bir pini, bir zamanlayıcıyı, UART'ı) ayarlayan 32 bitlik bir kutu. İçindeki her bit ya da bit grubunun (<b>field / alan</b>) bir anlamı var. Kılavuzdaki her register sayfasında bu bitlerin resmi ve tablosu var. Sınavdaki her satır aslında şunu söylüyor: <i>“şu modülün şu register'ına şu bitleri yaz.”</i></p>
+<pre><code>UART0-&gt;C2 = UART_C2_RIE_MASK | UART_C2_RE_MASK;
+//  │     │    │                 │
+//  │     │    │                 └─ ikinci bit: RE (receiver enable)
+//  │     │    └─ birinci bit: RIE (receiver interrupt enable)
+//  │     └─ register adı: C2 (Control register 2)
+//  └─ modül adı: UART0          "-&gt;" = "içindeki"</code></pre>
+<div class="tw"><table>
+<thead><tr><th>Parça</th><th>Anlamı</th><th>Örnek</th></tr></thead>
+<tbody>
+<tr><td><code>MODÜL-&gt;REGISTER = ...;</code></td><td>O register'a yaz. Satır <code>;</code> ile biter.</td><td><code>ADC0-&gt;CFG1 = ...;</code></td></tr>
+<tr><td><code>[n]</code></td><td>Birden fazla olanlardan n'incisi (0'dan sayılır)</td><td><code>PORTA-&gt;PCR[13u]</code> = A portunun 13. pini · <code>PIT-&gt;CHANNEL[1u]</code> = PIT'in 1. kanalı · <code>TPM2-&gt;CONTROLS[0u].CnSC</code> = TPM2'nin 0. kanalının CnSC'si</td></tr>
+<tr><td><code>XXX_MASK</code></td><td><b>Tek bitlik açma düğmesi.</b> Yazarsan o bit 1 olur.</td><td><code>UART_C2_TE_MASK</code> = vericiyi aç · <code>ADC_SC1_AIEN_MASK</code> = ADC kesmesini aç</td></tr>
+<tr><td><code>XXX(n)</code></td><td><b>Birkaç bitlik alana sayı yazar.</b> Parantezin içine kılavuzdaki değeri (ondalık) koy.</td><td><code>PORT_PCR_MUX(1u)</code> = MUX alanı 1 · <code>TPM_SC_PS(3u)</code> = bölücü alanı 3 · <code>ADC_CFG1_MODE(3u)</code></td></tr>
+<tr><td>Makro adı kuralı</td><td><b>MODÜL_REGISTER_ALAN</b>. Kılavuzda register ve alan adını görünce makroyu kendin kurarsın.</td><td>ADC modülü + CFG1 register'ı + MODE alanı → <code>ADC_CFG1_MODE(…)</code> · PORT + PCR + IRQC → <code>PORT_PCR_IRQC(…)</code></td></tr>
+<tr><td><code>|</code></td><td>Parçaları birleştir (“ve bu da açık”).</td><td><code>TPM_SC_CMOD(1u) | TPM_SC_PS(3u)</code></td></tr>
+<tr><td><code>=</code></td><td>Register'ın <b>tamamını</b> yazar: listede olmayan bitler 0 olur. Sınav çözümlerinde hep bu kullanılıyor.</td><td><code>UART0-&gt;C2 = UART_C2_TE_MASK;</code></td></tr>
+<tr><td><code>|=</code></td><td>Eskiyi koru, üstüne bit ekle. Pin yönü (PDDR) gibi paylaşılan register'larda kullanılır. <b>Flag silerken asla kullanma.</b></td><td><code>GPIOB-&gt;PDDR |= 1ul &lt;&lt; 8u;</code></td></tr>
+<tr><td><code>1ul &lt;&lt; 13u</code></td><td>“Sadece 13. bit 1, diğerleri 0”. GPIO ve ISFR'de <b>pin numarası</b> böyle yazılır.</td><td>Pin 4 → <code>1ul &lt;&lt; 4u</code> · Pin 11 → <code>1ul &lt;&lt; 11u</code></td></tr>
+<tr><td><code>u</code>, <code>ul</code> ekleri</td><td>“işaretsiz sayı” demek. Alışkanlık; yazmasan da çalışır, ama şablon gibi yazmak iyi.</td><td><code>26u</code>, <code>960000ul</code></td></tr>
+<tr><td><code>#define AD 0u</code></td><td>Bir isme sayı vermek. Görev bunu istiyorsa sadece sayıyı değiştir.</td><td><code>#define UART_SBR_VAL 26u</code></td></tr>
+<tr><td><code>0x…</code></td><td>Onaltılık (hex) sayı. <code>0x1A</code> = 26. İstersen hep ondalık yaz.</td><td><code>0x2000</code> = <code>1ul &lt;&lt; 13u</code></td></tr>
+<tr><td><code>// …</code></td><td>Yorum: derleyici okumaz.</td><td></td></tr>
+</tbody></table></div>
+</div>
+
+<div class="card" id="b-kilavuz">
+<h3>Kılavuz sayfası nasıl okunur</h3>
+<ol>
+<li>Sayfanın üstünde register'ın adı ve resmi var: üst satırda bit numaraları (<b>31 … 0</b>), kutularda alan adları (ör. PCR'de <b>IRQC</b> 19–16, <b>MUX</b> 10–8).</li>
+<li>Altında <b>“field descriptions”</b> tablosu: her alanın alabileceği değerler ve anlamları. Örnek: <i>IRQC 1010 = Interrupt on falling-edge</i>.</li>
+<li>Tablodaki değer <b>ikili</b> (binary) yazılır. Makroya <b>ondalık</b> koy: 1010 → 10 → <code>PORT_PCR_IRQC(10u)</code>.</li>
+<li><b>w1c</b> yazıyorsa: <i>write 1 to clear</i>. O bite 1 yazınca bayrak silinir.</li>
+<li><b>Reset</b> satırı: açılıştaki değer.</li>
+</ol>
+<div class="tw"><table>
+<thead><tr><th>İkili</th><th class="n">Ondalık</th><th>İkili</th><th class="n">Ondalık</th></tr></thead>
+<tbody>
+<tr><td>0000 / 00</td><td class="n">0</td><td>1000</td><td class="n">8</td></tr>
+<tr><td>0001 / 01</td><td class="n">1</td><td>1001</td><td class="n">9</td></tr>
+<tr><td>0010 / 10</td><td class="n">2</td><td>1010</td><td class="n">10</td></tr>
+<tr><td>0011 / 11</td><td class="n">3</td><td>1011</td><td class="n">11</td></tr>
+<tr><td>0100 / 100</td><td class="n">4</td><td>1100</td><td class="n">12</td></tr>
+<tr><td>0101 / 101</td><td class="n">5</td><td>1101</td><td class="n">13</td></tr>
+<tr><td>0110 / 110</td><td class="n">6</td><td>1110</td><td class="n">14</td></tr>
+<tr><td>0111 / 111</td><td class="n">7</td><td>1111</td><td class="n">15</td></tr>
+</tbody></table></div>
+</div>
+
+<div class="card" id="b-ornek">
+<h3>Baştan sona bir görev çözümü (düşünme sırası)</h3>
+<p><b>Görev:</b> <i>“set 16bit quantisation and clock divide by 4 for adc0 — refman page: 465”</i></p>
+<ol>
+<li><b>Hangi modül, hangi register?</b> “adc0” → <code>ADC0</code>. Kılavuz s.465 → <b>ADCx_CFG1</b> (Configuration Register 1).</li>
+<li><b>Hangi alanlar?</b> “16bit quantisation” → <b>MODE</b> alanı. “clock divide by 4” → <b>ADIV</b> alanı.</li>
+<li><b>Değerler?</b> Tabloda MODE: <i>11 = 16-bit</i> → 3. ADIV: <i>10 = divide by 4</i> → 2.</li>
+<li><b>Makrolar:</b> ADC + CFG1 + MODE → <code>ADC_CFG1_MODE(3u)</code>; ADC + CFG1 + ADIV → <code>ADC_CFG1_ADIV(2u)</code>.</li>
+<li><b>Satır:</b></li>
+</ol>
+<pre><code>ADC0-&gt;CFG1 = ADC_CFG1_ADIV(2u) | ADC_CFG1_MODE(3u);</code></pre>
+<p><b>Savunma:</b> <i>“I write ADC0 CFG1. MODE = 3 (binary 11) selects 16-bit conversion, ADIV = 2 (binary 10) divides the input clock by 4. Page 465.”</i></p>
+</div>
+
+<div class="card wide" id="b-tablo">
+<h3>Görev cümlesi → kod (sınavdaki İngilizce cümleye göre ara)</h3>
+<p>Pinler: <b>BTN1</b> PTA4 · <b>BTN2</b> PTA5 · <b>BTN3</b> PTA12 · <b>BTN4</b> PTA13 (hepsi PORTA) — <b>LED1–4</b> GPIOB pin 8, 9, 10, 11 · <b>LED5–8</b> GPIOC pin 10, 11, 12, 13 — <b>POT1</b> ADC kanal 11 · <b>POT2</b> ADC kanal 12 — RGB: kırmızı TPM2 kanal 0, yeşil TPM2 kanal 1, mavi TPM0 kanal 1.</p>
+<div class="tw"><table>
+<thead><tr><th>Görevde yazan</th><th>Yazacağın satır</th><th>Neden / savunma</th><th>Sayfa</th></tr></thead>
+<tbody>
+<tr><td>clear btn4 interrupt flag</td><td><code>PORTA-&gt;ISFR = 1ul &lt;&lt; 13u;</code><br>btn1 → <code>4u</code>, btn2 → <code>5u</code>, btn3 → <code>12u</code></td><td><i>ISFR is write-1-to-clear; writing 1 to bit 13 clears only the BTN4 flag.</i> <b>= kullan, |= değil.</b></td><td><span class="pg">186</span></td></tr>
+<tr><td>turn led6 <b>on</b></td><td><code>GPIOC-&gt;PCOR = 1ul &lt;&lt; 11u;</code></td><td><i>LEDs are active-low; PCOR clears the pin to 0, so the LED lights.</i></td><td><span class="pg">776</span></td></tr>
+<tr><td>turn led6 <b>off</b></td><td><code>GPIOC-&gt;PSOR = 1ul &lt;&lt; 11u;</code></td><td><i>PSOR sets the pin to 1, the LED turns off.</i></td><td><span class="pg">776</span></td></tr>
+<tr><td>toggle led1</td><td><code>GPIOB-&gt;PTOR = 1ul &lt;&lt; 8u;</code></td><td><i>PTOR inverts the pin.</i></td><td><span class="pg">777</span></td></tr>
+<tr><td>set ledN pin as output</td><td><code>GPIOB-&gt;PDDR |= 1ul &lt;&lt; 8u;</code><br><code>PORTB-&gt;PCR[8u] = PORT_PCR_MUX(1u);</code></td><td><i>PDDR bit = 1 makes the pin an output; MUX = 1 selects the GPIO function.</i></td><td><span class="pg">778</span> <span class="pg">183</span></td></tr>
+<tr><td>set BTN4 PCR register for int. on falling edge and GPIO function</td><td><code>PORTA-&gt;PCR[13u] = PORT_PCR_IRQC(10u) | PORT_PCR_MUX(1u);</code></td><td><i>IRQC = 1010 (10) is interrupt on falling edge (button press pulls the pin low); MUX = 1 is GPIO.</i> Yükselen kenar 9, iki kenar 11.</td><td><span class="pg">183</span></td></tr>
+<tr><td>set sbr value for rate of 115200 Bd (module clock = 48 MHz)</td><td><code>#define UART_SBR_VAL 26u</code></td><td><b>SBR = saat / (16 × baud)</b>, en yakın tam sayı. 48 000 000 / (16 × 115 200) = 26,04 → 26.</td><td><span class="pg">762</span></td></tr>
+<tr><td>… 9600 Bd (48 MHz)</td><td><code>313u</code></td><td>48 000 000 / (16 × 9600) = 312,5 → 313 (312 de kabul).</td><td><span class="pg">762</span></td></tr>
+<tr><td>… 24 MHz saatle</td><td>115200 → <code>13u</code> · 9600 → <code>156u</code> · 19200 → <code>78u</code> · 38400 → <code>39u</code></td><td>Aynı formül, saat 24 000 000.</td><td><span class="pg">762</span></td></tr>
+<tr><td>enable receiver and receiver interrupt for uart0</td><td><code>UART0-&gt;C2 = UART_C2_RIE_MASK | UART_C2_RE_MASK;</code></td><td><i>RE enables the receiver, RIE enables the interrupt when a character arrives (RDRF).</i></td><td><span class="pg">728</span> <span class="pg">753</span></td></tr>
+<tr><td>enable transmitter on uart0</td><td><code>UART0-&gt;C2 = UART_C2_TE_MASK;</code></td><td><i>TE enables the transmitter.</i> Gönderme bitince TIE'yi kapatmak için de bu satır yazılır.</td><td><span class="pg">728</span></td></tr>
+<tr><td>enable transmitter and transmit interrupt</td><td><code>UART0-&gt;C2 = UART_C2_TIE_MASK | UART_C2_TE_MASK;</code></td><td><i>TIE: interrupt when the transmit buffer is empty (TDRE).</i></td><td><span class="pg">728</span></td></tr>
+<tr><td>set timer period so that timer frequency is 25 Hz (module clock = 24 MHz)</td><td><code>#define POT_MEAS_PERIOD 960000ul</code></td><td><b>sayı = saat / frekans</b> = 24 000 000 / 25 = 960 000. Dikkat: LDVAL'a yazılırken 1 çıkarılır (sonraki satır).</td><td><span class="pg">581</span></td></tr>
+<tr><td>set load value of pit1 to X</td><td><code>PIT-&gt;CHANNEL[1u].LDVAL = POT_MEAS_PERIOD - 1u;</code></td><td><i>The PIT counts from LDVAL down to 0, so the period is LDVAL + 1 cycles; that's why −1.</i></td><td><span class="pg">578</span></td></tr>
+<tr><td>enable pit channel and its interrupt</td><td><code>PIT-&gt;CHANNEL[0u].TCTRL = PIT_TCTRL_TIE_MASK | PIT_TCTRL_TEN_MASK;</code></td><td><i>TEN starts the timer, TIE enables its interrupt.</i> Ayrıca <code>PIT-&gt;MCR = PIT_MCR_FRZ_MASK;</code> (ya da <code>0u</code>) yazılmalı, yoksa PIT kapalı kalır.</td><td><span class="pg">575</span> <span class="pg">579</span></td></tr>
+<tr><td>clear pit flag</td><td><code>PIT-&gt;CHANNEL[0u].TFLG = PIT_TFLG_TIF_MASK;</code></td><td><i>TIF is write-1-to-clear.</i></td><td><span class="pg">580</span></td></tr>
+<tr><td>set internal clock mode (=0b01) and prescaler div by 8 for tpm2</td><td><code>TPM2-&gt;SC = TPM_SC_CMOD(1u) | TPM_SC_PS(3u);</code></td><td><i>CMOD = 01 makes the counter count on the internal clock; PS = 011 (3) divides by 8.</i> PS kodu: /1→0, /2→1, /4→2, /8→3, /16→4, /32→5, /64→6, /128→7. Kesme istenirse <code>| TPM_SC_TOIE_MASK</code>.</td><td><span class="pg">552</span></td></tr>
+<tr><td>set tpm2 channel0 for edge aligned PWM with high true pulses</td><td><code>TPM2-&gt;CONTROLS[0u].CnSC = TPM_CnSC_MSB_MASK | TPM_CnSC_ELSB_MASK;</code></td><td><i>MSB:MSA = 10 selects edge-aligned PWM, ELSB:ELSA = 10 selects high-true pulses.</i> <b>Low-true</b> isterse <code>ELSA</code> yerine: <code>MSB | ELSA</code>.</td><td><span class="pg">555</span></td></tr>
+<tr><td>set tpm period / modulo</td><td><code>TPM2-&gt;MOD = N - 1u;</code></td><td>PWM frekansı = saat / (bölücü × (MOD + 1)).</td><td><span class="pg">554</span></td></tr>
+<tr><td>set duty / channel value</td><td><code>TPM2-&gt;CONTROLS[0u].CnV = değer;</code></td><td><i>CnV is the compare value: the pulse width.</i></td><td><span class="pg">557</span></td></tr>
+<tr><td>set 16bit quantisation and clock divide by 4 for adc0</td><td><code>ADC0-&gt;CFG1 = ADC_CFG1_ADIV(2u) | ADC_CFG1_MODE(3u);</code></td><td>MODE: 8 bit→0, 12 bit→1, 10 bit→2, <b>16 bit→3</b>. ADIV: /1→0, /2→1, <b>/4→2</b>, /8→3.</td><td><span class="pg">465</span></td></tr>
+<tr><td>set 16bit quantisation and asynchronous clock (adack)</td><td><code>ADC0-&gt;CFG1 = ADC_CFG1_MODE(3u) | ADC_CFG1_ADICLK(3u);</code></td><td>ADICLK: bus→0, bus/2→1, alt→2, <b>ADACK→3</b>.</td><td><span class="pg">465</span></td></tr>
+<tr><td>set interrupt enable and pot1 as input for adc0</td><td><code>ADC0-&gt;SC1[0u] = ADC_SC1_AIEN_MASK | ADC_SC1_ADCH(11u);</code><br>(şablonda <code>ADC_CHAN_POT1</code> = 11 de olur; pot2 → <code>12u</code>)</td><td><i>AIEN enables the conversion-complete interrupt, ADCH selects the input channel (pot1 = channel 11).</i> SC1'e yazmak dönüşümü başlatır (yazılımla tetiklemede).</td><td><span class="pg">463</span></td></tr>
+<tr><td>enable hardware trigger for adc0</td><td><code>ADC0-&gt;SC2 = ADC_SC2_ADTRG_MASK;</code></td><td><i>ADTRG = 1: conversion is started by a hardware trigger (e.g. PIT), not by writing SC1.</i></td><td><span class="pg">470</span></td></tr>
+<tr><td>read adc result</td><td><code>x = ADC0-&gt;R[0u];</code></td><td><i>Reading R also clears the COCO flag.</i></td><td><span class="pg">468</span></td></tr>
+<tr><td>enable interrupt in NVIC with priority p</td><td><code>NVIC_SetPriority(PORTA_IRQn, 2u);</code><br><code>NVIC_EnableIRQ(PORTA_IRQn);</code></td><td><i>The NVIC must allow the interrupt; priority 0 is highest, 3 is lowest.</i> Diğer adlar: <code>ADC0_IRQn</code>, <code>UART0_IRQn</code>, <code>TPM2_IRQn</code>, <code>PIT_IRQn</code>.</td><td>ARM</td></tr>
+<tr><td>systick interrupt every T</td><td><code>SysTick-&gt;LOAD = 48000000u / f - 1u;</code><br><code>SysTick-&gt;CTRL = SysTick_CTRL_CLKSOURCE_Msk | SysTick_CTRL_TICKINT_Msk | SysTick_CTRL_ENABLE_Msk;</code></td><td><i>CLKSOURCE = core clock (48 MHz), TICKINT = interrupt, ENABLE = start.</i></td><td>ARM</td></tr>
+</tbody></table></div>
+<p class="note">Burada olmayan bir görev çıkarsa: filtre kutusuna register adını yaz (ör. <code>CnSC</code>, <code>LPTMR</code>, <code>DAC</code>) — aşağıdaki register kartlarında ve “Çözülmüş örnekler”de daha fazlası var. Sonra yukarıdaki “Baştan sona bir görev çözümü” sırasını uygula.</p>
+</div>
+
+<div class="card wide" id="b-savunma">
+<h3>Savunma cümleleri — hoca “why?” dediğinde</h3>
+<p>Kalıp: <b>hangi register → hangi alan → hangi değer → ne işe yarar → sayfa</b>. Yavaş ve kısa konuş, sayfayı açıp göster.</p>
+<pre><code>"This line writes the [C2] register of [UART0].
+ I set the [RE] bit, which enables the receiver,
+ and the [RIE] bit, which enables the receive interrupt.
+ It is on page [728] of the reference manual."
+
+"This is a write-1-to-clear flag register, so writing 1
+ to bit [13] clears only that flag and nothing else."
+
+"The value comes from the formula: SBR = clock / (16 × baud rate)
+ = 48 MHz / (16 × 115200) ≈ 26."
+
+"The timer counts down from LDVAL to zero, so the period is
+ LDVAL + 1 clock cycles. That is why I subtract one."
+
+"The LEDs are active-low: the pin must be 0 for the LED to light,
+ so I use PCOR to clear the pin."</code></pre>
+<div class="tw"><table>
+<thead><tr><th>Terim</th><th>Türkçesi</th></tr></thead>
+<tbody>
+<tr><td>flag</td><td>bayrak: “olay oldu” biti; kesme fonksiyonunda silinir, yoksa kesme durmadan tekrar gelir</td></tr>
+<tr><td>interrupt / ISR / handler</td><td>kesme / kesme geldiğinde çalışan fonksiyon (<code>..._IRQHandler</code>)</td></tr>
+<tr><td>enable / disable</td><td>aç / kapat</td></tr>
+<tr><td>prescaler, divide by N</td><td>saati N'e bölmek</td></tr>
+<tr><td>baud rate</td><td>seri haberleşme hızı (bit/saniye)</td></tr>
+<tr><td>quantisation / resolution</td><td>ADC'nin bit sayısı (8/10/12/16 bit)</td></tr>
+<tr><td>duty cycle</td><td>PWM'de sinyalin açık kaldığı oran</td></tr>
+<tr><td>active-low</td><td>0 olunca çalışan (LED'ler ve butonlar)</td></tr>
+<tr><td>falling / rising edge</td><td>1→0 / 0→1 geçişi (buton basılınca düşen kenar)</td></tr>
+<tr><td>pin mux (MUX)</td><td>pinin hangi işlevde kullanılacağı (1 = GPIO, 2-7 = UART, TPM gibi diğerleri)</td></tr>
+</tbody></table></div>
+</div>
+
+</div>
+</section>
+
+<!-- ================================================================ SAATLER -->
+<section id="saat">
+<h2>Saatler ve başlangıç durumu</h2>
+<div class="grid">
+<div class="card">
+<h3>Saat ağacı (PEE, fvco 96 MHz)</h3>
+<div class="tw"><table>
+<thead><tr><th>Saat</th><th class="n">Değer</th><th>Kim kullanır</th></tr></thead>
+<tbody>
+<tr><td>fsys (core)</td><td class="n">48 MHz</td><td>CPU, SysTick (CLKSOURCE=1), SPI1</td></tr>
+<tr><td>fbus</td><td class="n">24 MHz</td><td>PIT, UART1/UART2, ADC (ADICLK=0), SPI0, I2C, DAC/CMP arayüzü</td></tr>
+<tr><td>UART0 saati</td><td class="n">48 MHz</td><td>MCGPLLCLK/2 — SOPT2 UART0SRC=01, PLLFLLSEL=1</td></tr>
+<tr><td>TPM saati</td><td class="n">48 MHz</td><td>MCGPLLCLK/2 — SOPT2 TPMSRC=01 (TPMSRC=2 → OSCERCLK 8 MHz)</td></tr>
+<tr><td>SysTick dış ref.</td><td class="n">3 MHz</td><td>CLKSOURCE=0 → fsys/16 <span class="pg">s.51</span></td></tr>
+<tr><td>OSCERCLK</td><td class="n">8 MHz</td><td>LPTMR PCS=3, TPMSRC=2, ADC ALTCLK</td></tr>
+<tr><td>MCGIRCLK</td><td class="n">32.768 kHz</td><td>LPTMR PCS=0</td></tr>
+<tr><td>LPO / ERCLK32K</td><td class="n">1 kHz</td><td>LPTMR PCS=1/2, COP watchdog</td></tr>
+</tbody></table></div>
+<p class="note">fsys = MCGOUTCLK/2 (OUTDIV1=/2), fbus = fsys/2 (OUTDIV4=/2) — SIM_CLKDIV1 <span class="pg">s.210</span>.</p>
+</div>
+<div class="card">
+<h3>SystemInit + main başı (şablonda hazır)</h3>
+<ul>
+<li><code>SIM-&gt;SCGC4..SCGC7 = 0xFFFFFFFF</code> → <b>tüm modül saat kapıları açık</b>; SCGC yazmaya gerek yok (istenirse <a href="#sim">SIM</a>).</li>
+<li><code>SIM-&gt;SOPT2 = UART0SRC(PLL/2) | TPMSRC(PLL/2) | USBSRC | PLLFLLSEL</code> → UART0 ve TPM 48 MHz.</li>
+<li><code>wdog_init(WDOG_CONF_LPOCLK_1024_CYCLES);</code> → COP ≈ 1.024 s; döngüde <code>wdog_refresh();</code> (SRVCOP'a 0x55, 0xAA). <code>WDOG_CONF_DIS</code> kapatır.</li>
+<li>Kesme işleyici: <code>void __attribute__ ((interrupt)) PORTA_IRQHandler(void)</code> — adlar startup vektör tablosundaki adlarla birebir.</li>
+<li>Pin kesmesi yalnız <b>PORTA</b> ve <b>PORTD</b>'de var (<code>PORTA_IRQn</code>=30, <code>PORTD_IRQn</code>=31) <span class="pg">s.101</span>.</li>
+<li>PTA4 (BTN1) reset'te ALT7 = <b>NMI_b</b>; PTA0/PTA3 SWD. BTN1'e mutlaka <code>MUX(1)</code> yaz <span class="pg">s.101</span>.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- ================================================================ TARİFLER -->
+<section id="tarif">
+<h2>Hızlı tarifler (görev tipi → satır)</h2>
+<div class="grid">
+
+<div class="card wide" id="t-flag">
+<h3>Flag temizle — w1c (1 yazınca silinir), ISR'nin ilk işi</h3>
+<div class="tw"><table>
+<thead><tr><th>Kaynak</th><th>Satır</th><th>Sayfa</th></tr></thead>
+<tbody>
+<tr><td>Port pini (buton) — BTN4=PTA13</td><td><code>PORTA-&gt;ISFR = 1ul &lt;&lt; 13u;</code> &nbsp;(<code>= IOMASK_BTN4</code> da olur)</td><td><span class="pg">186</span></td></tr>
+<tr><td>Port pini — PCR üzerinden</td><td><code>PORTA-&gt;PCR[13u] |= PORT_PCR_ISF_MASK;</code> (MUX/IRQC korunur)</td><td><span class="pg">183</span></td></tr>
+<tr><td>PIT kanal n</td><td><code>PIT-&gt;CHANNEL[0u].TFLG = PIT_TFLG_TIF_MASK;</code></td><td><span class="pg">580</span></td></tr>
+<tr><td>TPM overflow (SC'yi aynen tekrar yaz + TOF)</td><td><code>TPM2-&gt;SC = TPM_SC_TOF_MASK | TPM_SC_TOIE_MASK | TPM_SC_CMOD(1u) | TPM_SC_PS(2u);</code></td><td><span class="pg">552</span></td></tr>
+<tr><td>TPM overflow (alternatif)</td><td><code>TPM2-&gt;STATUS = TPM_STATUS_TOF_MASK;</code></td><td><span class="pg">558</span></td></tr>
+<tr><td>TPM kanal n flag</td><td><code>TPM0-&gt;STATUS = TPM_STATUS_CH1F_MASK;</code> veya <code>TPM0-&gt;CONTROLS[1u].CnSC |= TPM_CnSC_CHF_MASK;</code></td><td><span class="pg">556</span> <span class="pg">558</span></td></tr>
+<tr><td>LPTMR</td><td><code>LPTMR0-&gt;CSR = LPTMR_CSR_TCF_MASK | LPTMR_CSR_TIE_MASK | LPTMR_CSR_TEN_MASK;</code> (TEN'i koru)</td><td><span class="pg">589</span></td></tr>
+<tr><td>ADC COCO</td><td><code>v = ADC0-&gt;R[0u];</code> — R okuması (veya SC1 yazımı) COCO'yu siler</td><td><span class="pg">464</span></td></tr>
+<tr><td>UART RDRF (alım)</td><td><code>UART0-&gt;S1; c = UART0-&gt;D;</code></td><td><span class="pg">730</span> <span class="pg">755</span></td></tr>
+<tr><td>UART TDRE (gönderim)</td><td><code>UART0-&gt;S1; UART0-&gt;D = c;</code> — bitince <code>UART0-&gt;C2 = UART_C2_TE_MASK;</code> (TIE kapat)</td><td><span class="pg">729</span> <span class="pg">755</span></td></tr>
+<tr><td>UART0 taşma/hata (w1c)</td><td><code>UART0-&gt;S1 = UART0_S1_OR_MASK | UART0_S1_NF_MASK | UART0_S1_FE_MASK;</code></td><td><span class="pg">730</span></td></tr>
+<tr><td>CMP</td><td><code>CMP0-&gt;SCR = CMP_SCR_IER_MASK | CMP_SCR_CFR_MASK;</code></td><td><span class="pg">517</span></td></tr>
+<tr><td>DMA kanal n</td><td><code>DMA0-&gt;DMA[0u].DSR_BCR = DMA_DSR_BCR_DONE_MASK;</code></td><td><span class="pg">355</span></td></tr>
+<tr><td>SysTick</td><td>flag yok; <code>SysTick-&gt;CTRL</code> okuması COUNTFLAG'i siler</td><td>ARM</td></tr>
+</tbody></table></div>
+<div class="warn"><b>= kullan, |= kullanma:</b> <code>PORTA-&gt;ISFR |= m;</code> okunan tüm 1'leri geri yazar → port A'daki <i>bütün</i> bekleyen bayrakları siler. Aynı şey TPM STATUS için de geçerli. Gerekçe cümlesi: “w1c register; yalnız ilgili bite 1 yazıyorum, 0 yazılan bitler etkilenmez.”</div>
+</div>
+
+<div class="card" id="t-led">
+<h3>LED yak / söndür / çevir — GPIO PSOR / PCOR / PTOR</h3>
+<p>Kart LED'leri <b>aktif düşük</b> (anot +3V3'te): <b>PCOR = YANAR</b>, PSOR = SÖNER. <span class="pg">776</span> <span class="pg">777</span></p>
+<pre><code>GPIOC-&gt;PCOR = 1ul &lt;&lt; 11u;   // LED6 yanar  (pin = 0)
+GPIOC-&gt;PSOR = 1ul &lt;&lt; 11u;   // LED6 söner  (pin = 1)
+GPIOC-&gt;PTOR = 1ul &lt;&lt; 11u;   // LED6 çevir
+
+// bir kerelik hazırlık:
+GPIOC-&gt;PSOR  = 1ul &lt;&lt; 11u;  // önce sönük başlat
+GPIOC-&gt;PDDR |= 1ul &lt;&lt; 11u;  // çıkış yap
+PORTC-&gt;PCR[11u] = PORT_PCR_MUX(1u);   // GPIO</code></pre>
+<p class="note">LED1..4 = PTB8..PTB11 (GPIOB), LED5..8 = PTC10..PTC13 (GPIOC). Kısayol: LEDn → n≤4: PTB(n+7), n≥5: PTC(n+5). RGB: R=PTB18, G=PTB19, B=PTD1. Hazır fonksiyonlar: <code>led_on(6)</code>, <code>led_off(6)</code>, <code>led_toggle(6)</code>, <code>led_bindisp(v)</code>.</p>
+</div>
+
+<div class="card" id="t-pcr">
+<h3>PCR ayarla — pin işlevi (MUX) + kesme (IRQC) + pull-up</h3>
+<pre><code>PORTA-&gt;PCR[13u] = PORT_PCR_IRQC(10u) | PORT_PCR_MUX(1u); // BTN4: GPIO + düşen kenar kesmesi
+PORTA-&gt;PCR[4u]  = PORT_PCR_IRQC(11u) | PORT_PCR_MUX(1u); // BTN1: her iki kenar
+PORTB-&gt;PCR[18u] = PORT_PCR_MUX(3u);    // PTB18 → TPM2_CH0 (kırmızı LED PWM)
+PORTD-&gt;PCR[1u]  = PORT_PCR_MUX(4u);    // PTD1  → TPM0_CH1 (mavi LED PWM)
+PORTA-&gt;PCR[1u]  = PORT_PCR_MUX(2u);    // PTA1  → UART0_RX
+PORTA-&gt;PCR[2u]  = PORT_PCR_MUX(2u);    // PTA2  → UART0_TX
+PORTE-&gt;PCR[20u] = PORT_PCR_MUX(1u) | PORT_PCR_PE_MASK | PORT_PCR_PS_MASK; // GPIO + iç pull-up</code></pre>
+<p class="note">IRQC: 0 kapalı · 8 seviye 0 · 9 yükselen · <b>10 düşen</b> · 11 her iki kenar · 12 seviye 1 (1/2/3 = DMA). MUX: 0 analog/kapalı · 1 GPIO · 2–7 ALT. <span class="pg">183</span> <span class="pg">184</span> <span class="pg">185</span></p>
+<p class="note">Buton basınca 1→0 (12k harici pull-up + GND'ye anahtar) → “basınca kesme” = <b>IRQC(10)</b>, “bırakınca” = 9.</p>
+</div>
+
+<div class="card" id="t-btn">
+<h3>Buton oku / GPIO yön — PDIR, PDDR</h3>
+<pre><code>if (!(GPIOA-&gt;PDIR &amp; (1ul &lt;&lt; 4u))) { /* BTN1 basılı (0) */ }
+GPIOA-&gt;PDDR &amp;= ~(1ul &lt;&lt; 4u);   // giriş (reset değeri zaten 0)
+GPIOB-&gt;PDDR |=  (1ul &lt;&lt; 8u);   // çıkış
+GPIOB-&gt;PDOR  =  ...;           // tüm portu yazar (dikkat)</code></pre>
+<p class="note">PDDR: 1 = çıkış, 0 = giriş <span class="pg">778</span>. PDIR <span class="pg">777</span>. <code>btn_get(BTN_ID1) == BTN_STATE_PUSHED</code> hazır fonksiyon.</p>
+</div>
+
+<div class="card" id="t-nvic">
+<h3>Kesmeyi aç — NVIC</h3>
+<pre><code>NVIC_SetPriority(PORTA_IRQn, 2u);   // 0 = en yüksek … 3 = en düşük
+NVIC_EnableIRQ(PORTA_IRQn);
+/* + modülün kendi kesme biti: IRQC / TIE / RIE / TOIE / CHIE / AIEN / IER */
+
+void __attribute__ ((interrupt)) PORTA_IRQHandler(void)
+{
+    PORTA-&gt;ISFR = 1ul &lt;&lt; 4u;        // önce flag
+    /* iş */
+}</code></pre>
+<p class="note">2 öncelik biti (4 seviye), küçük sayı = yüksek öncelik <span class="pg">52</span>. Eşit öncelikte biri diğerini kesmez. IRQ numaraları: <a href="#nvic">NVIC kartı</a>.</p>
+</div>
+
+<div class="card" id="t-sbr">
+<h3>UART baud — SBR hesapla (BDH/BDL)</h3>
+<p><b>SBR = f<sub>UART</sub> / ((OSR+1) · baud)</b>. UART0: 48 MHz, OSR = 15 (C4 reset 0x0F) → <b>SBR = 3 000 000 / baud</b>. UART1/2: bus 24 MHz, sabit ×16 → <b>SBR = 1 500 000 / baud</b>. En yakın tamsayıya yuvarla; 1 ≤ SBR ≤ 8191.</p>
+<pre><code>#define UART_SBR_VAL  313u   // 9600 Bd @ 48 MHz (312.5 → 313; 312 de ±%0.16)
+UART0-&gt;BDH = UART_BDH_SBR(UART_SBR_VAL &gt;&gt; 8u);   // üst 5 bit (SBR[12:8])
+UART0-&gt;BDL = UART_BDL_SBR(UART_SBR_VAL);         // alt 8 bit</code></pre>
+<div class="tw"><table>
+<thead><tr><th>Baud</th><th class="n">48 MHz (UART0)</th><th class="n">24 MHz (UART1/2)</th></tr></thead>
+<tbody>
+<tr><td>9600</td><td class="n"><b>313</b> (0x139)</td><td class="n">156</td></tr>
+<tr><td>19200</td><td class="n">156</td><td class="n">78</td></tr>
+<tr><td>38400</td><td class="n">78</td><td class="n">39</td></tr>
+<tr><td>57600</td><td class="n">52</td><td class="n">26</td></tr>
+<tr><td>115200</td><td class="n"><b>26</b></td><td class="n">13</td></tr>
+</tbody></table></div>
+<p class="note">Kılavuz: UART0 BDH/BDL formülü <span class="pg">725</span> <span class="pg">726</span>, C4 OSR <span class="pg">736</span>; UART1/2 baud üretimi <span class="pg">762</span>. Hazır sabitler: <code>UART_SBR_9600BD_CLK48M</code>=313, <code>UART_SBR_115200BD_CLK48M</code>=26, <code>..._CLK24M</code>=156/13.</p>
+</div>
+
+<div class="card" id="t-uart">
+<h3>UART TX / RX aç — C2 (TIE TCIE RIE ILIE TE RE RWU SBK)</h3>
+<pre><code>UART0-&gt;C2 = UART_C2_TE_MASK;                                     // yalnız verici
+UART0-&gt;C2 = UART_C2_RIE_MASK | UART_C2_RE_MASK;                  // alıcı + alım kesmesi
+UART0-&gt;C2 = UART_C2_RIE_MASK | UART_C2_TE_MASK | UART_C2_RE_MASK;// alıcı+verici, RX kesmesi
+UART0-&gt;C2 = UART_C2_TIE_MASK | UART_C2_TE_MASK;                  // kesmeli gönderimi BAŞLAT
+UART0-&gt;C2 = UART_C2_TE_MASK;                                     // gönderim bitti: TIE=0, TE=1</code></pre>
+<pre><code>void __attribute__ ((interrupt)) UART0_IRQHandler(void)
+{
+    UART0-&gt;S1;                          // durumu oku
+    if (msg_ind &lt; msg_len) {
+        UART0-&gt;D = msg[msg_ind++];      // yaz → TDRE silinir
+    } else {
+        UART0-&gt;C2 = UART_C2_TE_MASK;    // TIE kapat, verici açık kalsın
+    }
+}
+/* RX ISR: UART0-&gt;S1;  switch (UART0-&gt;D) { ... }  — D okuması RDRF'yi siler */</code></pre>
+<p class="note">Bitler: TIE 7 · TCIE 6 · RIE 5 · ILIE 4 · TE 3 · RE 2. <span class="pg">728</span> (UART0) <span class="pg">753</span> (UART1/2). Pinler: UART0 PTA1 RX / PTA2 TX MUX(2); UART1 PTC3/PTC4 MUX(3). <code>UART_C2_*</code> ve <code>UART0_C2_*</code> maskeleri aynı değer.</p>
+</div>
+
+<div class="card" id="t-pit">
+<h3>PIT periyot — MCR, LDVAL, TCTRL, TFLG</h3>
+<p><b>LDVAL = f<sub>bus</sub> · T − 1 = 24 000 000 / f − 1</b> (sayaç LDVAL'den 0'a sayar → LDVAL+1 tick) <span class="pg">583</span>.</p>
+<pre><code>#define PERIOD  960000ul                          // 25 Hz @ 24 MHz (sayım)
+PIT-&gt;MCR = PIT_MCR_FRZ_MASK;                      // MDIS=0 → modül açık (reset'te MDIS=1!)
+PIT-&gt;CHANNEL[1u].LDVAL = PERIOD - 1u;             // -1 burada
+PIT-&gt;CHANNEL[1u].TCTRL = PIT_TCTRL_TIE_MASK | PIT_TCTRL_TEN_MASK;  // kesme + başlat
+/* yalnız ADC/DMA tetiği için: TCTRL = PIT_TCTRL_TEN_MASK (TIE gerekmez) */
+/* ISR (PIT_IRQHandler, iki kanal tek vektör): */
+if (PIT-&gt;CHANNEL[1u].TFLG &amp; PIT_TFLG_TIF_MASK) { PIT-&gt;CHANNEL[1u].TFLG = PIT_TFLG_TIF_MASK; }</code></pre>
+<p class="note">1 Hz 23 999 999 · 10 Hz 2 399 999 · 25 Hz 959 999 · 50 Hz 479 999 · 100 Hz 239 999 · 1 kHz 23 999. Tam tablo: <a href="#f-pit">PIT tablosu</a>. MCR <span class="pg">575</span> LDVAL <span class="pg">578</span> TCTRL <span class="pg">579</span> TFLG <span class="pg">580</span> işleyiş <span class="pg">581</span>.</p>
+</div>
+
+<div class="card" id="t-pwm">
+<h3>TPM PWM — SC, MOD, CnSC, CnV</h3>
+<p><b>f<sub>PWM</sub> = 48 MHz / (2<sup>PS</sup> · (MOD+1))</b>, duty = CnV / (MOD+1). PS kodu: 0..7 = /1 /2 /4 /8 /16 /32 /64 /128.</p>
+<pre><code>PORTB-&gt;PCR[18u] = PORT_PCR_MUX(3u);                                  // PTB18 = TPM2_CH0
+TPM2-&gt;CONTROLS[0u].CnSC = TPM_CnSC_MSB_MASK | TPM_CnSC_ELSB_MASK;    // EPWM high-true
+TPM2-&gt;MOD = 2400u - 1u;                                              // periyot 2400 tick
+TPM2-&gt;SC  = TPM_SC_CMOD(1u) | TPM_SC_PS(1u);                         // iç saat, /2 → 10 kHz
+TPM2-&gt;CONTROLS[0u].CnV = 600u;                                       // %25 duty</code></pre>
+<div class="tw"><table>
+<thead><tr><th>İstenen</th><th>CnSC</th></tr></thead>
+<tbody>
+<tr><td>Edge-aligned PWM, <b>high-true</b></td><td><code>TPM_CnSC_MSB_MASK | TPM_CnSC_ELSB_MASK</code></td></tr>
+<tr><td>Edge-aligned PWM, <b>low-true</b> (LED'ler: parlaklık ∝ CnV)</td><td><code>TPM_CnSC_MSB_MASK | TPM_CnSC_ELSA_MASK</code></td></tr>
+<tr><td>Center-aligned PWM</td><td>SC'ye <code>TPM_SC_CPWMS_MASK</code> + CnSC aynı (MSB|ELSB / MSB|ELSA)</td></tr>
+</tbody></table></div>
+<p class="note">“internal clock mode (=0b01), div by 8” → <code>TPM_SC_CMOD(1u) | TPM_SC_PS(3u)</code>. MOD reset = 0xFFFF. SC <span class="pg">552</span> MOD <span class="pg">554</span> CnSC <span class="pg">555</span> CnV <span class="pg">557</span> EPWM <span class="pg">567</span>. Kanal-pin: <a href="#k-tpm">TPM pin tablosu</a>.</p>
+</div>
+
+<div class="card" id="t-ic">
+<h3>TPM input capture / output compare / zamanlayıcı kesmesi</h3>
+<pre><code>TPM0-&gt;CONTROLS[1u].CnSC = TPM_CnSC_CHIE_MASK | TPM_CnSC_ELSB_MASK;  // IC düşen kenar
+TPM0-&gt;CONTROLS[1u].CnSC = TPM_CnSC_CHIE_MASK | TPM_CnSC_ELSA_MASK;  // IC yükselen kenar
+TPM0-&gt;CONTROLS[1u].CnSC = TPM_CnSC_CHIE_MASK | TPM_CnSC_ELSB_MASK | TPM_CnSC_ELSA_MASK; // IC iki kenar
+TPM0-&gt;CONTROLS[2u].CnSC = TPM_CnSC_MSA_MASK | TPM_CnSC_ELSA_MASK;   // OC: eşleşmede toggle
+TPM1-&gt;CONTROLS[0u].CnSC = TPM_CnSC_MSA_MASK;                         // software compare (pin yok; ADC tetiği)
+TPM0-&gt;SC = TPM_SC_TOIE_MASK | TPM_SC_CMOD(1u) | TPM_SC_PS(3u);      // overflow kesmesi
+t = TPM0-&gt;CONTROLS[1u].CnV;                                          // yakalanan sayaç değeri</code></pre>
+<p class="note">Overflow periyodu = 2<sup>PS</sup>·(MOD+1)/48 MHz. TPM tek vektör (TOF + kanallar) → ISR'de <code>TPM0-&gt;STATUS</code> ile ayır. Mod tablosu: <a href="#tpm">TPM kartı</a>. <span class="pg">555</span> <span class="pg">564</span> <span class="pg">565</span></p>
+</div>
+
+<div class="card" id="t-adc">
+<h3>ADC ayarı — CFG1, SC1, SC2, R</h3>
+<pre><code>ADC0-&gt;CFG1 = ADC_CFG1_ADIV(2u) | ADC_CFG1_MODE(3u);       // bus/4, 16 bit
+ADC0-&gt;CFG1 = ADC_CFG1_MODE(3u) | ADC_CFG1_ADICLK(3u);     // 16 bit, asenkron saat ADACK
+ADC0-&gt;SC1[0u] = ADC_SC1_AIEN_MASK | ADC_SC1_ADCH(11u);    // POT1 + kesme (= | ADC_CHAN_POT1)
+v = ADC0-&gt;R[0u];                                           // sonucu oku, COCO silinir
+
+/* donanım tetik (PIT/TPM): */
+ADC0-&gt;SC2 = ADC_SC2_ADTRG_MASK;                                        // HW tetik
+SIM-&gt;SOPT7 = SIM_SOPT7_ADC0ALTTRGEN_MASK | SIM_SOPT7_ADC0TRGSEL(4u);  // 4 = PIT0, 5 = PIT1</code></pre>
+<div class="tw"><table>
+<thead><tr><th>Alan</th><th>Kodlar</th></tr></thead>
+<tbody>
+<tr><td>MODE (CFG1[3:2])</td><td><b>0 = 8 bit · 1 = 12 bit · 2 = 10 bit · 3 = 16 bit</b> (sıralı değil!)</td></tr>
+<tr><td>ADIV (CFG1[6:5])</td><td>0 = /1 · 1 = /2 · 2 = /4 · 3 = /8</td></tr>
+<tr><td>ADICLK (CFG1[1:0])</td><td>0 = bus (24 MHz) · 1 = bus/2 · 2 = ALTCLK (OSCERCLK) · 3 = ADACK</td></tr>
+<tr><td>ADCH (SC1[4:0])</td><td>POT1 = 11 · POT2 = 12 · temp = 26 · bandgap = 27 · 31 = modül kapalı</td></tr>
+</tbody></table></div>
+<p class="note">SW tetikte (ADTRG=0) <b>SC1[0] yazmak dönüşümü başlatır</b>; HW tetikte yalnız kanal/AIEN seçer. SC1 <span class="pg">463</span>–<span class="pg">465</span> CFG1 <span class="pg">465</span> <span class="pg">466</span> SC2 <span class="pg">470</span> SOPT7 <span class="pg">201</span>.</p>
+</div>
+
+<div class="card" id="t-systick">
+<h3>SysTick — LOAD, VAL, CTRL</h3>
+<pre><code>SysTick-&gt;LOAD = 1500000ul - 1u;        // 0.5 s @ 3 MHz
+SysTick-&gt;VAL  = 0u;                    // sayacı sıfırla
+SysTick-&gt;CTRL = SysTick_CTRL_TICKINT_Msk | SysTick_CTRL_ENABLE_Msk;   // fsys/16 = 3 MHz
+/*  | SysTick_CTRL_CLKSOURCE_Msk  → 48 MHz                     */
+NVIC_SetPriority(SysTick_IRQn, 2u);   // EnableIRQ gerekmez (çekirdek istisnası)
+void __attribute__ ((interrupt)) SysTick_Handler(void) { /* flag silmeye gerek yok */ }</code></pre>
+<p class="note">LOAD ≤ 0xFFFFFF (24 bit). Yoklama: <code>if (SysTick-&gt;CTRL &amp; SysTick_CTRL_COUNTFLAG_Msk)</code>. Saat seçimi <span class="pg">51</span>.</p>
+</div>
+
+<div class="card" id="t-lptmr">
+<h3>LPTMR — CSR, PSR, CMR</h3>
+<pre><code>LPTMR0-&gt;CSR = 0u;                                          // kapat (ayar öncesi)
+LPTMR0-&gt;PSR = LPTMR_PSR_PRESCALE(7u) | LPTMR_PSR_PCS(3u);  // OSCERCLK 8 MHz / 256 = 31 250 Hz
+LPTMR0-&gt;CMR = 15625u - 1u;                                 // 0.5 s
+LPTMR0-&gt;CSR = LPTMR_CSR_TIE_MASK | LPTMR_CSR_TEN_MASK;     // kesme + başlat
+/* LPTMR0_IRQHandler: LPTMR0-&gt;CSR = LPTMR_CSR_TCF_MASK | LPTMR_CSR_TIE_MASK | LPTMR_CSR_TEN_MASK; */</code></pre>
+<p class="note">T = (CMR+1) · 2<sup>PRESCALE+1</sup> / f<sub>PCS</sub> (PBYP=0). PBYP=1 → bölücü yok. PCS: 0 MCGIRCLK · 1 LPO 1 kHz · 2 ERCLK32K · 3 OSCERCLK. <span class="pg">589</span>–<span class="pg">592</span></p>
+</div>
+
+<div class="card" id="t-sim">
+<h3>Saat kapısı / saat kaynağı — SIM (gerekirse)</h3>
+<pre><code>SIM-&gt;SCGC5 |= SIM_SCGC5_PORTA_MASK | SIM_SCGC5_PORTB_MASK;      // port saatleri
+SIM-&gt;SCGC6 |= SIM_SCGC6_PIT_MASK | SIM_SCGC6_TPM2_MASK | SIM_SCGC6_ADC0_MASK;
+SIM-&gt;SCGC4 |= SIM_SCGC4_UART0_MASK;
+SIM-&gt;SOPT2 = (SIM-&gt;SOPT2 &amp; ~SIM_SOPT2_TPMSRC_MASK) | SIM_SOPT2_TPMSRC(2u);  // TPM ← 8 MHz</code></pre>
+<p class="note">Bu şablonda SystemInit hepsini zaten açıyor. SCGC4 <span class="pg">204</span> SCGC5 <span class="pg">206</span> SCGC6 <span class="pg">207</span> SOPT2 <span class="pg">195</span></p>
+</div>
+
+</div>
+</section>
+
+<!-- ================================================================ FORMÜLLER -->
+<section id="formul">
+<h2>Formüller ve hazır tablolar</h2>
+<div class="grid">
+
+<div class="card" id="f-uart">
+<h3>UART SBR tablosu (OSR+1 = 16)</h3>
+<div class="tw"><table>
+<thead><tr><th class="n">Baud</th><th class="n">SBR @48 MHz</th><th class="n">BDH / BDL</th><th class="n">SBR @24 MHz</th><th class="n">Hata</th></tr></thead>
+<tbody>
+<tr><td class="n">1200</td><td class="n">2500</td><td class="n">0x09 / 0xC4</td><td class="n">1250</td><td class="n">0</td></tr>
+<tr><td class="n">2400</td><td class="n">1250</td><td class="n">0x04 / 0xE2</td><td class="n">625</td><td class="n">0</td></tr>
+<tr><td class="n">4800</td><td class="n">625</td><td class="n">0x02 / 0x71</td><td class="n">313 (312)</td><td class="n">0 / ±0.16%</td></tr>
+<tr><td class="n">9600</td><td class="n"><b>313</b> (312)</td><td class="n">0x01 / 0x39</td><td class="n">156</td><td class="n">∓0.16%</td></tr>
+<tr><td class="n">14400</td><td class="n">208</td><td class="n">0x00 / 0xD0</td><td class="n">104</td><td class="n">+0.16%</td></tr>
+<tr><td class="n">19200</td><td class="n">156</td><td class="n">0x00 / 0x9C</td><td class="n">78</td><td class="n">+0.16%</td></tr>
+<tr><td class="n">38400</td><td class="n">78</td><td class="n">0x00 / 0x4E</td><td class="n">39</td><td class="n">+0.16%</td></tr>
+<tr><td class="n">57600</td><td class="n">52</td><td class="n">0x00 / 0x34</td><td class="n">26</td><td class="n">+0.16%</td></tr>
+<tr><td class="n">115200</td><td class="n"><b>26</b></td><td class="n">0x00 / 0x1A</td><td class="n">13</td><td class="n">+0.16%</td></tr>
+<tr><td class="n">230400</td><td class="n">13</td><td class="n">0x00 / 0x0D</td><td class="n">7 (−7%, kullanma)</td><td class="n">+0.16%</td></tr>
+</tbody></table></div>
+<p class="note">9600 @48 MHz: 48e6/(16·9600) = 312.5 → 313 (9584.7 Bd) veya 312 (9615.4 Bd), ikisi de %0.16; şablon sabiti 313. 300 Bd @48 MHz → 10000 &gt; 8191, sığmaz (OSR'yi büyüt: <code>UART0-&gt;C4 = UART0_C4_OSR(31u)</code> → ×32 → 5000). Tolerans ≈ ±4.5% (8 bit) <span class="pg">762</span>.</p>
+</div>
+
+<div class="card" id="f-pit">
+<h3>PIT LDVAL tablosu (fbus = 24 MHz)</h3>
+<div class="tw"><table>
+<thead><tr><th class="n">f</th><th class="n">T</th><th class="n">sayım N</th><th class="n">LDVAL = N−1</th><th class="n">hex</th></tr></thead>
+<tbody>
+<tr><td class="n">0.5 Hz</td><td class="n">2 s</td><td class="n">48 000 000</td><td class="n">47 999 999</td><td class="n">0x02DC6BFF</td></tr>
+<tr><td class="n">1 Hz</td><td class="n">1 s</td><td class="n">24 000 000</td><td class="n">23 999 999</td><td class="n">0x016E35FF</td></tr>
+<tr><td class="n">1.33 Hz</td><td class="n">0.75 s</td><td class="n">18 000 000</td><td class="n">17 999 999</td><td class="n">0x0112A87F</td></tr>
+<tr><td class="n">2 Hz</td><td class="n">0.5 s</td><td class="n">12 000 000</td><td class="n">11 999 999</td><td class="n">0x00B71AFF</td></tr>
+<tr><td class="n">4 Hz</td><td class="n">250 ms</td><td class="n">6 000 000</td><td class="n">5 999 999</td><td class="n">0x005B8D7F</td></tr>
+<tr><td class="n">5 Hz</td><td class="n">200 ms</td><td class="n">4 800 000</td><td class="n">4 799 999</td><td class="n">0x00493DFF</td></tr>
+<tr><td class="n">10 Hz</td><td class="n">100 ms</td><td class="n">2 400 000</td><td class="n">2 399 999</td><td class="n">0x00249EFF</td></tr>
+<tr><td class="n">20 Hz</td><td class="n">50 ms</td><td class="n">1 200 000</td><td class="n">1 199 999</td><td class="n">0x00124F7F</td></tr>
+<tr><td class="n"><b>25 Hz</b></td><td class="n">40 ms</td><td class="n">960 000</td><td class="n">959 999</td><td class="n">0x000EA5FF</td></tr>
+<tr><td class="n">50 Hz</td><td class="n">20 ms</td><td class="n">480 000</td><td class="n">479 999</td><td class="n">0x000752FF</td></tr>
+<tr><td class="n">100 Hz</td><td class="n">10 ms</td><td class="n">240 000</td><td class="n">239 999</td><td class="n">0x0003A97F</td></tr>
+<tr><td class="n">200 Hz</td><td class="n">5 ms</td><td class="n">120 000</td><td class="n">119 999</td><td class="n">0x0001D4BF</td></tr>
+<tr><td class="n">500 Hz</td><td class="n">2 ms</td><td class="n">48 000</td><td class="n">47 999</td><td class="n">0x0000BB7F</td></tr>
+<tr><td class="n">1 kHz</td><td class="n">1 ms</td><td class="n">24 000</td><td class="n">23 999</td><td class="n">0x00005DBF</td></tr>
+<tr><td class="n">8 kHz</td><td class="n">125 µs</td><td class="n">3 000</td><td class="n">2 999</td><td class="n">0x00000BB7</td></tr>
+<tr><td class="n">10 kHz</td><td class="n">100 µs</td><td class="n">2 400</td><td class="n">2 399</td><td class="n">0x0000095F</td></tr>
+</tbody></table></div>
+<p class="note">Kılavuz örneği: “LDVAL trigger = (period / clock period) − 1” <span class="pg">583</span>. Görevde “period” sabiti istenirse genelde <b>N</b> (−1'siz) yazılır, −1 LDVAL satırında uygulanır (örnek: <code>POT_MEAS_PERIOD 960000ul</code> + <code>LDVAL = POT_MEAS_PERIOD - 1u</code>).</p>
+</div>
+
+<div class="card" id="f-tpm">
+<h3>TPM prescaler (PS) tablosu — f<sub>TPM</sub> = 48 MHz</h3>
+<div class="tw"><table>
+<thead><tr><th class="n">PS kodu</th><th class="n">Bölme</th><th class="n">Tick frekansı</th><th class="n">Tick süresi</th><th class="n">MOD=0xFFFF taşma</th></tr></thead>
+<tbody>
+<tr><td class="n">0</td><td class="n">/1</td><td class="n">48 MHz</td><td class="n">20.83 ns</td><td class="n">1.365 ms (732.4 Hz)</td></tr>
+<tr><td class="n">1</td><td class="n">/2</td><td class="n">24 MHz</td><td class="n">41.67 ns</td><td class="n">2.731 ms (366.2 Hz)</td></tr>
+<tr><td class="n">2</td><td class="n">/4</td><td class="n">12 MHz</td><td class="n">83.33 ns</td><td class="n">5.461 ms (183.1 Hz)</td></tr>
+<tr><td class="n">3</td><td class="n">/8</td><td class="n">6 MHz</td><td class="n">166.7 ns</td><td class="n">10.92 ms (91.55 Hz)</td></tr>
+<tr><td class="n">4</td><td class="n">/16</td><td class="n">3 MHz</td><td class="n">333.3 ns</td><td class="n">21.85 ms (45.78 Hz)</td></tr>
+<tr><td class="n">5</td><td class="n">/32</td><td class="n">1.5 MHz</td><td class="n">666.7 ns</td><td class="n">43.69 ms (22.89 Hz)</td></tr>
+<tr><td class="n">6</td><td class="n">/64</td><td class="n">750 kHz</td><td class="n">1.333 µs</td><td class="n">87.38 ms (11.44 Hz)</td></tr>
+<tr><td class="n">7</td><td class="n">/128</td><td class="n">375 kHz</td><td class="n">2.667 µs</td><td class="n">174.8 ms (5.72 Hz)</td></tr>
+</tbody></table></div>
+<p><b>MOD = 48 MHz / (2<sup>PS</sup> · f) − 1</b>; MOD ≤ 65535 olacak şekilde en küçük PS'yi seç. PS alanı yalnız sayaç kapalıyken (CMOD=0) yazılabilir <span class="pg">553</span>.</p>
+<div class="tw"><table>
+<thead><tr><th>Hedef</th><th class="n">PS (kod)</th><th class="n">MOD</th><th>Not</th></tr></thead>
+<tbody>
+<tr><td>RGB LED PWM 10 kHz</td><td class="n">/2 (1)</td><td class="n">2399</td><td><code>LED_RGB_PWM_PERIOD</code> = 2400, led_rgb_init</td></tr>
+<tr><td>8 bit PWM ≈ 94.1 kHz</td><td class="n">/2 (1)</td><td class="n">254</td><td>tpm_pwm_led (CnV = 8 bit ADC)</td></tr>
+<tr><td>256 adım 93.75 kHz</td><td class="n">/2 (1)</td><td class="n">255</td><td>tpm_pwm_irq_led</td></tr>
+<tr><td>12 bit ≈ 11.7 kHz</td><td class="n">/1 (0)</td><td class="n">4094</td><td>dac_pwm_lut, ppg_graph</td></tr>
+<tr><td>1 kHz</td><td class="n">/1 (0)</td><td class="n">47 999</td><td>veya /8 (3) → 5 999</td></tr>
+<tr><td>100 Hz</td><td class="n">/8 (3)</td><td class="n">59 999</td><td></td></tr>
+<tr><td>50 Hz (servo)</td><td class="n">/16 (4)</td><td class="n">59 999</td><td>1 ms = CnV 3000, 2 ms = 6000</td></tr>
+<tr><td>10 Hz ADC tetiği</td><td class="n">/128 (7)</td><td class="n">37 499</td><td>TPM1 CH0/CH1 CnV = 9375 / 18750 (ofset)</td></tr>
+<tr><td>MOD reset (0xFFFF), /8</td><td class="n">/8 (3)</td><td class="n">65 535</td><td>91.55 Hz; 16 bit ADC değeri doğrudan CnV</td></tr>
+<tr><td>MOD reset, /4</td><td class="n">/4 (2)</td><td class="n">65 535</td><td>183.1 Hz</td></tr>
+</tbody></table></div>
+</div>
+
+<div class="card" id="f-sys">
+<h3>SysTick LOAD tablosu</h3>
+<div class="tw"><table>
+<thead><tr><th class="n">T</th><th class="n">LOAD @3 MHz (CLKSOURCE=0)</th><th class="n">LOAD @48 MHz (CLKSOURCE=1)</th></tr></thead>
+<tbody>
+<tr><td class="n">1 ms</td><td class="n">2 999</td><td class="n">47 999</td></tr>
+<tr><td class="n">10 ms</td><td class="n">29 999</td><td class="n">479 999</td></tr>
+<tr><td class="n">100 ms</td><td class="n">299 999</td><td class="n">4 799 999</td></tr>
+<tr><td class="n">250 ms</td><td class="n">749 999</td><td class="n">11 999 999</td></tr>
+<tr><td class="n">0.5 s</td><td class="n">1 499 999</td><td class="n">— (&gt; 0xFFFFFF)</td></tr>
+<tr><td class="n">1 s</td><td class="n">2 999 999</td><td class="n">—</td></tr>
+<tr><td class="n">en fazla</td><td class="n">5.59 s</td><td class="n">349.5 ms</td></tr>
+</tbody></table></div>
+<p class="note">LOAD = f·T − 1. <code>wait_bm()</code> aynı mantık (“sys_ticks_x16”: 1 ms = 3000). SysTick'i <code>wait_bm</code> ile birlikte kullanma.</p>
+</div>
+
+<div class="card" id="f-lptmr">
+<h3>LPTMR prescaler / kaynak</h3>
+<div class="tw"><table>
+<thead><tr><th class="n">PRESCALE</th><th class="n">Bölme</th><th class="n">PRESCALE</th><th class="n">Bölme</th></tr></thead>
+<tbody>
+<tr><td class="n">0</td><td class="n">/2</td><td class="n">8</td><td class="n">/512</td></tr>
+<tr><td class="n">1</td><td class="n">/4</td><td class="n">9</td><td class="n">/1024</td></tr>
+<tr><td class="n">2</td><td class="n">/8</td><td class="n">10</td><td class="n">/2048</td></tr>
+<tr><td class="n">3</td><td class="n">/16</td><td class="n">11</td><td class="n">/4096</td></tr>
+<tr><td class="n">4</td><td class="n">/32</td><td class="n">12</td><td class="n">/8192</td></tr>
+<tr><td class="n">5</td><td class="n">/64</td><td class="n">13</td><td class="n">/16384</td></tr>
+<tr><td class="n">6</td><td class="n">/128</td><td class="n">14</td><td class="n">/32768</td></tr>
+<tr><td class="n">7</td><td class="n">/256</td><td class="n">15</td><td class="n">/65536</td></tr>
+</tbody></table></div>
+<p class="note">PCS: 0 = MCGIRCLK 32.768 kHz · 1 = LPO 1 kHz · 2 = ERCLK32K (bu kurulumda LPO) · 3 = OSCERCLK 8 MHz. Örnek: 1 s → PCS=1, <code>LPTMR_PSR_PBYP_MASK</code>, CMR = 999. 0.5 s → PCS=3, PRESCALE=7 (/256), CMR = 15624. CMR 16 bit. <span class="pg">591</span></p>
+</div>
+
+<div class="card" id="f-adc">
+<h3>ADC kod tabloları</h3>
+<div class="tw"><table>
+<thead><tr><th>Alan</th><th>0</th><th>1</th><th>2</th><th>3</th></tr></thead>
+<tbody>
+<tr><td>CFG1 MODE (SE)</td><td>8 bit</td><td>12 bit</td><td>10 bit</td><td>16 bit</td></tr>
+<tr><td>CFG1 MODE (DIFF)</td><td>9 bit</td><td>13 bit</td><td>11 bit</td><td>16 bit</td></tr>
+<tr><td>CFG1 ADIV</td><td>/1</td><td>/2</td><td>/4</td><td>/8</td></tr>
+<tr><td>CFG1 ADICLK</td><td>bus 24 MHz</td><td>bus/2</td><td>ALTCLK</td><td>ADACK</td></tr>
+<tr><td>CFG2 ADLSTS (ADLSMP=1)</td><td>24 ADCK</td><td>16</td><td>10</td><td>6</td></tr>
+<tr><td>SC3 AVGS (AVGE=1)</td><td>4 örnek</td><td>8</td><td>16</td><td>32</td></tr>
+<tr><td>SC2 REFSEL</td><td>VREFH/L</td><td>VALT (VDDA)</td><td>—</td><td>—</td></tr>
+</tbody></table></div>
+<p class="note">Sonuç aralığı: 8 bit 0–255 · 10 bit 0–1023 · 12 bit 0–4095 · 16 bit 0–65535 (sağa yaslı, işaretsiz) <span class="pg">468</span>. Hazır sabitler: <code>ADC_CFG1_MODE_VAL_16BIT</code>=3, <code>ADC_CFG1_ADIV_VAL_DIV4</code>=2, <code>ADC_CFG1_ICLK_VAL_ADACK</code>=3, <code>ADC_SC3_AVGS_VAL_32SAMP</code>=3 (soc_def_adc.h).</p>
+</div>
+
+<div class="card" id="f-trg">
+<h3>SIM_SOPT7 ADC0TRGSEL (ADC0ALTTRGEN=1)</h3>
+<div class="tw"><table>
+<thead><tr><th class="n">Kod</th><th>Tetik</th><th class="n">Kod</th><th>Tetik</th></tr></thead>
+<tbody>
+<tr><td class="n">0</td><td>EXTRG_IN pini</td><td class="n">9</td><td>TPM1 overflow</td></tr>
+<tr><td class="n">1</td><td>CMP0 çıkışı</td><td class="n">10</td><td>TPM2 overflow</td></tr>
+<tr><td class="n">4</td><td>PIT tetik 0</td><td class="n">12</td><td>RTC alarm</td></tr>
+<tr><td class="n">5</td><td>PIT tetik 1</td><td class="n">13</td><td>RTC saniye</td></tr>
+<tr><td class="n">8</td><td>TPM0 overflow</td><td class="n">14</td><td>LPTMR0</td></tr>
+</tbody></table></div>
+<p class="note">ALTTRGEN=0 (varsayılan): TPM1 kanal 0 → SC1[0] (A), kanal 1 → SC1[1] (B) tetikler. ADC0PRETRGSEL: 0 = A, 1 = B. ADC'de ayrıca <code>SC2 = ADTRG</code> şart. <span class="pg">201</span></p>
+</div>
+
+<div class="card" id="f-sopt2">
+<h3>SIM_SOPT2 saat kaynakları</h3>
+<div class="tw"><table>
+<thead><tr><th>Alan</th><th>00</th><th>01</th><th>10</th><th>11</th></tr></thead>
+<tbody>
+<tr><td>UART0SRC</td><td>kapalı</td><td>PLL/2 = 48 MHz (şablon)</td><td>OSCERCLK 8 MHz</td><td>MCGIRCLK</td></tr>
+<tr><td>TPMSRC</td><td>kapalı</td><td>PLL/2 = 48 MHz (şablon)</td><td>OSCERCLK 8 MHz</td><td>MCGIRCLK</td></tr>
+</tbody></table></div>
+<p class="note">PLLFLLSEL=1 → “PLL/2”. <span class="pg">196</span></p>
+</div>
+
+<div class="card" id="f-dmamux">
+<h3>DMAMUX kaynakları (soc_def_dmamux.h)</h3>
+<div class="tw"><table>
+<thead><tr><th>Kaynak</th><th class="n">#</th><th>Kaynak</th><th class="n">#</th></tr></thead>
+<tbody>
+<tr><td>UART0 RX / TX</td><td class="n">2 / 3</td><td>TPM0 CH0..CH5</td><td class="n">24..29</td></tr>
+<tr><td>UART1 RX / TX</td><td class="n">4 / 5</td><td>TPM1 CH0 / CH1</td><td class="n">32 / 33</td></tr>
+<tr><td>UART2 RX / TX</td><td class="n">6 / 7</td><td>TPM2 CH0 / CH1</td><td class="n">34 / 35</td></tr>
+<tr><td>SPI0 RX / TX</td><td class="n">16 / 17</td><td>ADC0</td><td class="n">40</td></tr>
+<tr><td>SPI1 RX / TX</td><td class="n">18 / 19</td><td>CMP0 / DAC0</td><td class="n">42 / 45</td></tr>
+<tr><td>I2C0 / I2C1</td><td class="n">22 / 23</td><td>PORTA / PORTD</td><td class="n">49 / 52</td></tr>
+<tr><td>TPM0/1/2 overflow</td><td class="n">54 / 55 / 56</td><td>TSI / always-on 0..3</td><td class="n">57 / 60..63</td></tr>
+</tbody></table></div>
+<p class="note">Tablo <span class="pg">64</span>–<span class="pg">66</span>. PIT periyodik tetik yalnız DMA kanal 0–3 + <code>DMAMUX_CHCFG_TRIG_MASK</code>.</p>
+</div>
+
+</div>
+</section>
+
+<!-- ================================================================ SAYFA HARİTASI -->
+<section id="sayfa">
+<h2>Kılavuz sayfa haritası (KL25P80M48SF0RM, PDF sayfa = basılı sayfa)</h2>
+<div class="grid">
+<div class="card" id="p-check">
+<h3>Örnek görevlerde geçen sayfalar → içerik <span class="ok">kontrol edildi</span></h3>
+<div class="tw"><table>
+<thead><tr><th class="n">Sayfa</th><th>Ne var</th><th>Hangi görev</th></tr></thead>
+<tbody>
+<tr><td class="n">183</td><td>11.5.1 PORTx_PCRn (diyagram; alanlar 184–185)</td><td>BTN PCR: IRQC + MUX</td></tr>
+<tr><td class="n">186</td><td>11.5.4 PORTx_ISFR (w1c)</td><td>buton flag temizle</td></tr>
+<tr><td class="n">463</td><td>28.3.1 ADCx_SC1n (diyagram; başlık 462)</td><td>AIEN + kanal</td></tr>
+<tr><td class="n">465</td><td>SC1 ADCH sonu + 28.3.2 ADCx_CFG1 (alanlar 466)</td><td>MODE/ADIV/ADICLK</td></tr>
+<tr><td class="n">552</td><td>31.3.1 TPMx_SC (alanlar 553)</td><td>CMOD + PS</td></tr>
+<tr><td class="n">555</td><td>31.3.4 TPMx_CnSC + Tablo 31-34 mod tablosu</td><td>EPWM high/low-true</td></tr>
+<tr><td class="n">578</td><td>32.3.4 PIT_LDVALn</td><td>LDVAL yaz</td></tr>
+<tr><td class="n">581</td><td>32.4.1.1 Timers (periyot işleyişi; formül 583)</td><td>periyot sabiti</td></tr>
+<tr><td class="n">728</td><td>39.2.4 UART0 C2 (bölüm 39 = UART0)</td><td>TE / TIE</td></tr>
+<tr><td class="n">753</td><td>40.2.4 UARTx_C2 (bölüm 40 = UART1/2, aynı bitler)</td><td>RE + RIE</td></tr>
+<tr><td class="n">762</td><td>40.3.1 Baud rate generation: Baud = clk / (SBR·16)</td><td>SBR hesabı</td></tr>
+<tr><td class="n">776</td><td>41.2.2 GPIOx_PSOR + 41.2.3 GPIOx_PCOR</td><td>LED aç/kapat</td></tr>
+</tbody></table></div>
+</div>
+
+<div class="card" id="p-map">
+<h3>Register → sayfa</h3>
+<div class="tw"><table>
+<thead><tr><th>Modül</th><th>Register / konu → sayfa</th></tr></thead>
+<tbody>
+<tr><td>PORT</td><td>PCR 183–185 · ISFR 186 · harici kesme 188 · port özeti (kesme yalnız A/D) 101 · pin mux tablosu 161–164</td></tr>
+<tr><td>GPIO</td><td>PDOR 775 · PSOR/PCOR 776 · PTOR/PDIR 777 · PDDR 778 · FGPIO 780–783</td></tr>
+<tr><td>SIM</td><td>SOPT2 195–196 · SOPT7 200–201 · SCGC4 204 · SCGC5 206 · SCGC6 207 · SCGC7 209 · CLKDIV1 210 · COPC 215 · SRVCOP 216</td></tr>
+<tr><td>Çekirdek</td><td>SysTick saat seçimi 51 · NVIC öncelik 52 · vektör/IRQ tablosu 52–54</td></tr>
+<tr><td>Saatler</td><td>modül saatleri 121–122 · TPM saati 124 · UART saati 125</td></tr>
+<tr><td>ADC</td><td>kanal atama 79–80 · SC1n 462–465 · CFG1 465–466 · CFG2 467–468 · Rn 468 · CVn 469–470 · SC2 470–472 · SC3 472–473 · HW tetik 484 · dönüşüm 485–486 · ortalama 492 · kalibrasyon 494–495 · başlatma örneği 499</td></tr>
+<tr><td>CMP</td><td>CR0 514 · CR1 515 · FPR/SCR 517 · DACCR 518 · MUXCR 519</td></tr>
+<tr><td>DAC</td><td>DATnL 539 · DATnH/SR 540 · C0 541 · C1/C2 542 · tampon 543</td></tr>
+<tr><td>TPM</td><td>bellek haritası (MOD reset FFFF) 551 · SC 552–553 · CNT 553 · MOD 554 · CnSC 555–556 · CnV/STATUS 557–558 · CONF 559 · prescaler 562 · input capture 564 · output compare 565 · EPWM 567 · CPWM 568 · kesmeler 571–572</td></tr>
+<tr><td>PIT</td><td>MCR 575 · LDVAL/CVAL 578 · TCTRL 579 · TFLG 580 · işleyiş 580–581 · kesme 582 · LDVAL formülü 583</td></tr>
+<tr><td>LPTMR</td><td>CSR 589–590 · PSR 590–592 · CMR/CNR 592 · işleyiş 593–596</td></tr>
+<tr><td>SPI</td><td>C1 661 · C2 663 · BR 664 · S 665 · D 667 · baud formülü 676</td></tr>
+<tr><td>I2C</td><td>F 691 · C1 692 · S 694 · D 695</td></tr>
+<tr><td>UART0 (bl. 39)</td><td>BDH 725 · BDL 726 · C1 726 · C2 728 · S1 729–730 · S2 731 · C3 733 · D 734 · C4 (OSR) 736 · C5 737 · baud 738</td></tr>
+<tr><td>UART1/2 (bl. 40)</td><td>BDH/BDL 751 · C1 752 · C2 753 · S1 755 · D/C4 760 · baud formülü 762</td></tr>
+<tr><td>DMA</td><td>DMAMUX CHCFG 339 · SAR 353 · DAR 354 · DSR_BCR 355 · DCR 357 · istek kaynakları 64–66</td></tr>
+</tbody></table></div>
+</div>
+</div>
+</section>
+
+<!-- ================================================================ REGISTER KARTLARI -->
+<section id="reg">
+<h2>Register kartları</h2>
+<div class="grid">
+
+<div class="card" id="sim">
+<h3>SIM — SCGC4/5/6/7, SOPT2, SOPT7, CLKDIV1, COPC</h3>
+<div class="tw"><table>
+<thead><tr><th>Register</th><th>Alanlar (makro)</th></tr></thead>
+<tbody>
+<tr><td>SCGC4 <span class="pg">204</span></td><td><code>SIM_SCGC4_UART0_MASK</code>, UART1, UART2, I2C0, I2C1, SPI0, SPI1, CMP, USBOTG</td></tr>
+<tr><td>SCGC5 <span class="pg">206</span></td><td>LPTMR, TSI, PORTA..PORTE (<code>SIM_SCGC5_PORTA_MASK</code>)</td></tr>
+<tr><td>SCGC6 <span class="pg">207</span></td><td>FTF, DMAMUX, PIT, TPM0, TPM1, TPM2, ADC0, RTC, DAC0</td></tr>
+<tr><td>SCGC7 <span class="pg">209</span></td><td>DMA</td></tr>
+<tr><td>SOPT2 <span class="pg">195</span></td><td>UART0SRC[27:26], TPMSRC[25:24], USBSRC, PLLFLLSEL, CLKOUTSEL</td></tr>
+<tr><td>SOPT7 <span class="pg">200</span></td><td>ADC0ALTTRGEN (bit 7), ADC0PRETRGSEL (bit 4), ADC0TRGSEL[3:0]</td></tr>
+<tr><td>CLKDIV1 <span class="pg">210</span></td><td>OUTDIV1 (core, /2), OUTDIV4 (bus, /2)</td></tr>
+<tr><td>COPC / SRVCOP <span class="pg">215</span></td><td>COPT (0 kapalı, 1/2/3 = 2<sup>5</sup>/2<sup>8</sup>/2<sup>10</sup> LPO çevrimi), COPCLKS; servis: 0x55 sonra 0xAA</td></tr>
+</tbody></table></div>
+</div>
+
+<div class="card" id="port">
+<h3>PORT — PCR[n], ISFR, GPCLR/GPCHR</h3>
+<div class="tw"><table>
+<thead><tr><th>Bit</th><th>Alan</th><th>Anlam</th></tr></thead>
+<tbody>
+<tr><td>24</td><td>ISF (w1c)</td><td>pin kesme bayrağı (ISFR'deki biti ile aynı)</td></tr>
+<tr><td>19:16</td><td>IRQC</td><td>0 kapalı · 1/2/3 DMA ↑/↓/↕ · 8 seviye 0 · 9 ↑ · <b>10 ↓</b> · 11 ↕ · 12 seviye 1</td></tr>
+<tr><td>10:8</td><td>MUX</td><td>0 analog · 1 GPIO · 2..7 ALT2..ALT7</td></tr>
+<tr><td>6</td><td>DSE</td><td>yüksek sürüş (yalnız PTB0/1, PTD6/7)</td></tr>
+<tr><td>4</td><td>PFE</td><td>pasif filtre (PTA4, RESET)</td></tr>
+<tr><td>2</td><td>SRE</td><td>yavaş eğim</td></tr>
+<tr><td>1</td><td>PE</td><td>pull direnci aç</td></tr>
+<tr><td>0</td><td>PS</td><td>1 = pull-up, 0 = pull-down (KL25'te pinler pull-up'a bağlı <span class="pg">100</span>)</td></tr>
+</tbody></table></div>
+<p class="note">Makrolar: <code>PORT_PCR_MUX(x)</code>, <code>PORT_PCR_IRQC(x)</code>, <code>PORT_PCR_PE_MASK</code>, <code>PORT_PCR_PS_MASK</code>, <code>PORT_PCR_ISF_MASK</code>. ISFR: her bit = bir pin (<code>PORTA-&gt;ISFR = 1ul &lt;&lt; pin</code>). <code>soc_def_port.h</code>: <code>PORT_PCR_MUX_VAL_GPIO</code>=1, <code>PORT_PCR_IRQC_VAL_INT_EFALL</code>=10, <code>..._INT_ERISE</code>=9, <code>..._INT_EANY</code>=11.</p>
+</div>
+
+<div class="card" id="gpio">
+<h3>GPIO / FGPIO — PDOR PSOR PCOR PTOR PDIR PDDR</h3>
+<div class="tw"><table>
+<thead><tr><th>Register</th><th>Erişim</th><th>İşlev</th></tr></thead>
+<tbody>
+<tr><td>PDOR <span class="pg">775</span></td><td>R/W</td><td>çıkış verisi (tüm port; okuma-değiştir-yaz gerekir)</td></tr>
+<tr><td>PSOR <span class="pg">776</span></td><td>W</td><td>1 yazılan bitleri 1 yapar (atomik)</td></tr>
+<tr><td>PCOR <span class="pg">776</span></td><td>W</td><td>1 yazılan bitleri 0 yapar</td></tr>
+<tr><td>PTOR <span class="pg">777</span></td><td>W</td><td>1 yazılan bitleri çevirir</td></tr>
+<tr><td>PDIR <span class="pg">777</span></td><td>R</td><td>pin seviyesi (giriş)</td></tr>
+<tr><td>PDDR <span class="pg">778</span></td><td>R/W</td><td>1 = çıkış, 0 = giriş</td></tr>
+</tbody></table></div>
+<p class="note"><code>GPIOA..GPIOE</code> (çevre birimi yolu) ve <code>FGPIOA..FGPIOE</code> (tek çevrim IOPORT) aynı düzen; led.c FGPIO kullanıyor. Pin önce PCR'de <code>MUX(1)</code> olmalı.</p>
+</div>
+
+<div class="card" id="nvic">
+<h3>NVIC — IRQ numaraları ve işleyici adları</h3>
+<div class="tw"><table>
+<thead><tr><th class="n">IRQ</th><th>IRQn / Handler</th><th class="n">IRQ</th><th>IRQn / Handler</th></tr></thead>
+<tbody>
+<tr><td class="n">0–3</td><td>DMA0..DMA3</td><td class="n">17</td><td>TPM0</td></tr>
+<tr><td class="n">8 / 9</td><td>I2C0 / I2C1</td><td class="n">18</td><td>TPM1</td></tr>
+<tr><td class="n">10 / 11</td><td>SPI0 / SPI1</td><td class="n">19</td><td>TPM2</td></tr>
+<tr><td class="n">12</td><td>UART0</td><td class="n">22</td><td>PIT (iki kanal ortak)</td></tr>
+<tr><td class="n">13 / 14</td><td>UART1 / UART2</td><td class="n">25</td><td>DAC0</td></tr>
+<tr><td class="n">15</td><td>ADC0</td><td class="n">26</td><td>TSI0</td></tr>
+<tr><td class="n">16</td><td>CMP0</td><td class="n">28</td><td>LPTMR0</td></tr>
+<tr><td class="n">−1</td><td>SysTick (<code>SysTick_Handler</code>)</td><td class="n">30 / 31</td><td>PORTA / PORTD</td></tr>
+</tbody></table></div>
+<p class="note">Ad kalıbı: <code>XXX_IRQn</code> ve <code>XXX_IRQHandler</code> (ör. <code>PIT_IRQn</code>, <code>PIT_IRQHandler</code>). API: <code>NVIC_SetPriority</code>, <code>NVIC_EnableIRQ</code>, <code>NVIC_DisableIRQ</code>, <code>NVIC_ClearPendingIRQ</code>, <code>__enable_irq()</code>. Öncelik 0..3 <span class="pg">52</span>.</p>
+</div>
+
+<div class="card" id="pit">
+<h3>PIT — MCR, LDVAL, CVAL, TCTRL, TFLG</h3>
+<div class="tw"><table>
+<thead><tr><th>Register</th><th>Alanlar</th></tr></thead>
+<tbody>
+<tr><td>MCR <span class="pg">575</span></td><td>MDIS (1 = modül kapalı, <b>reset değeri 1</b>), FRZ (debug'da dur) → <code>PIT-&gt;MCR = PIT_MCR_FRZ_MASK;</code></td></tr>
+<tr><td>CHANNEL[n].LDVAL <span class="pg">578</span></td><td>başlangıç değeri; yeni değer bir sonraki periyotta yüklenir</td></tr>
+<tr><td>CHANNEL[n].CVAL <span class="pg">578</span></td><td>anlık değer (aşağı sayar)</td></tr>
+<tr><td>CHANNEL[n].TCTRL <span class="pg">579</span></td><td>TEN (başlat), TIE (kesme), CHN (zincir)</td></tr>
+<tr><td>CHANNEL[n].TFLG <span class="pg">580</span></td><td>TIF (w1c)</td></tr>
+</tbody></table></div>
+<p class="note">2 kanal (n = 0, 1), fbus 24 MHz, tek <code>PIT_IRQn</code>. Kesme açmadan önce TIF temizlenmezse TIE anında kesme üretir <span class="pg">579</span>. Periyodu yeniden başlatmak: TEN=0 → TEN=1.</p>
+</div>
+
+<div class="card wide" id="tpm">
+<h3>TPM — SC, CNT, MOD, CnSC, CnV, STATUS, CONF</h3>
+<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))">
+<div>
+<div class="tw"><table>
+<thead><tr><th>Register</th><th>Alanlar</th></tr></thead>
+<tbody>
+<tr><td>SC <span class="pg">552</span></td><td>DMA 8 · <b>TOF 7 (w1c)</b> · TOIE 6 · CPWMS 5 · <b>CMOD 4:3</b> (0 kapalı, 1 iç saat, 2 harici) · <b>PS 2:0</b></td></tr>
+<tr><td>CNT <span class="pg">553</span></td><td>sayaç; herhangi bir yazım sıfırlar</td></tr>
+<tr><td>MOD <span class="pg">554</span></td><td>periyot−1 (reset 0xFFFF); EPWM periyodu = MOD+1</td></tr>
+<tr><td>CONTROLS[n].CnSC <span class="pg">555</span></td><td><b>CHF 7 (w1c)</b> · CHIE 6 · MSB 5 · MSA 4 · ELSB 3 · ELSA 2 · DMA 0</td></tr>
+<tr><td>CONTROLS[n].CnV <span class="pg">557</span></td><td>eşleşme değeri (PWM duty) / yakalanan değer</td></tr>
+<tr><td>STATUS <span class="pg">558</span></td><td>TOF 8, CH5F..CH0F (w1c, bayrakların aynası)</td></tr>
+<tr><td>CONF <span class="pg">559</span></td><td>DBGMODE (3 = debug'da çalış), TRGSEL, CSOT/CSOO/CROT, GTBEEN</td></tr>
+</tbody></table></div>
+<p class="note">TPM0: 6 kanal (0..5), TPM1/TPM2: 2 kanal. Hepsi 16 bit, 48 MHz. Sıra: CnSC → MOD → (CONF) → SC (en son, sayacı başlatır).</p>
+</div>
+<div>
+<div class="tw"><table>
+<thead><tr><th>CPWMS</th><th>MSB:MSA</th><th>ELSB:ELSA</th><th>Mod</th></tr></thead>
+<tbody>
+<tr><td>x</td><td>00</td><td>00</td><td>kanal kapalı</td></tr>
+<tr><td>x</td><td>01/10/11</td><td>00</td><td>software compare (pin kullanılmaz; flag/tetik)</td></tr>
+<tr><td>0</td><td>00</td><td>01</td><td>input capture — yükselen kenar</td></tr>
+<tr><td>0</td><td>00</td><td>10</td><td>input capture — düşen kenar</td></tr>
+<tr><td>0</td><td>00</td><td>11</td><td>input capture — iki kenar</td></tr>
+<tr><td>0</td><td>01</td><td>01</td><td>output compare — toggle</td></tr>
+<tr><td>0</td><td>01</td><td>10</td><td>output compare — clear</td></tr>
+<tr><td>0</td><td>01</td><td>11</td><td>output compare — set</td></tr>
+<tr><td>0</td><td><b>10</b></td><td><b>10</b></td><td><b>EPWM high-true</b> (eşleşmede 0, reload'da 1)</td></tr>
+<tr><td>0</td><td><b>10</b></td><td><b>x1</b></td><td><b>EPWM low-true</b> (eşleşmede 1, reload'da 0)</td></tr>
+<tr><td>0</td><td>11</td><td>10 / x1</td><td>output compare — darbe düşük / yüksek</td></tr>
+<tr><td>1</td><td>10</td><td>10 / x1</td><td>center-aligned PWM high / low-true</td></tr>
+</tbody></table></div>
+<p class="note">Tablo 31-34 <span class="pg">555</span>. CnV = 0 → %0, CnV &gt; MOD → %100 <span class="pg">568</span>. Mod değiştirirken önce <code>CnSC = 0</code> (tpm_ic_irq_temp böyle yapıyor).</p>
+</div>
+</div>
+</div>
+
+<div class="card wide" id="adc">
+<h3>ADC0 — SC1[n], CFG1, CFG2, R[n], SC2, SC3, kalibrasyon</h3>
+<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))">
+<div>
+<div class="tw"><table>
+<thead><tr><th>Register</th><th>Alanlar</th></tr></thead>
+<tbody>
+<tr><td>SC1[0]=A, SC1[1]=B <span class="pg">463</span></td><td>COCO 7 (RO) · <b>AIEN 6</b> · DIFF 5 · <b>ADCH 4:0</b></td></tr>
+<tr><td>CFG1 <span class="pg">465</span></td><td>ADLPC 7 · <b>ADIV 6:5</b> · ADLSMP 4 · <b>MODE 3:2</b> · <b>ADICLK 1:0</b></td></tr>
+<tr><td>CFG2 <span class="pg">467</span></td><td>MUXSEL 4 (0 = a, 1 = b kanalları) · ADACKEN 3 · ADHSC 2 · ADLSTS 1:0</td></tr>
+<tr><td>R[0], R[1] <span class="pg">468</span></td><td>sonuç; okuma ilgili COCO'yu siler</td></tr>
+<tr><td>CV1, CV2 <span class="pg">469</span></td><td>karşılaştırma değerleri</td></tr>
+<tr><td>SC2 <span class="pg">470</span></td><td>ADACT 7 · <b>ADTRG 6</b> (1 = HW tetik) · ACFE 5 · ACFGT 4 · ACREN 3 · DMAEN 2 · REFSEL 1:0</td></tr>
+<tr><td>SC3 <span class="pg">472</span></td><td>CAL 7 · CALF 6 (w1c) · ADCO 3 (sürekli) · AVGE 2 · AVGS 1:0</td></tr>
+</tbody></table></div>
+<ul class="note">
+<li>COCO: SC1n yazılınca veya Rn okununca silinir <span class="pg">464</span>.</li>
+<li>SW tetik: SC1A yazımı dönüşümü başlatır; sürmekte olanı iptal eder <span class="pg">463</span>.</li>
+<li>HW tetik: SC1A/SC1B iki ayrı dönüşüm (A/B ön-tetik, “ping-pong”); R[0]/R[1].</li>
+<li>Hazır okuma: <code>adc_bm_read(ADC_BM_MODE_8BIT_SE, ADC_CHAN_POT1)</code> (16 bit için <code>ADC_BM_MODE_16BIT_SE</code>).</li>
+</ul>
+</div>
+<div>
+<p><b>Kalibrasyon</b> (kılavuz akışı <span class="pg">494</span>–<span class="pg">495</span>; demolarda kullanılmıyor):</p>
+<pre><code>ADC0-&gt;CFG1 = ADC_CFG1_ADIV(3u);                     // ADCK ≤ 4 MHz önerilir (24/8 = 3)
+ADC0-&gt;SC2  = 0u;                                    // ADTRG=0 şart
+ADC0-&gt;SC3  = ADC_SC3_CAL_MASK | ADC_SC3_AVGE_MASK | ADC_SC3_AVGS(3u);
+while (ADC0-&gt;SC3 &amp; ADC_SC3_CAL_MASK);              // bitene kadar bekle
+if (!(ADC0-&gt;SC3 &amp; ADC_SC3_CALF_MASK)) {
+    uint16_t c = ADC0-&gt;CLP0 + ADC0-&gt;CLP1 + ADC0-&gt;CLP2 + ADC0-&gt;CLP3 + ADC0-&gt;CLP4 + ADC0-&gt;CLPS;
+    ADC0-&gt;PG = (c &gt;&gt; 1u) | 0x8000u;
+    c = ADC0-&gt;CLM0 + ADC0-&gt;CLM1 + ADC0-&gt;CLM2 + ADC0-&gt;CLM3 + ADC0-&gt;CLM4 + ADC0-&gt;CLMS;
+    ADC0-&gt;MG = (c &gt;&gt; 1u) | 0x8000u;
+}</code></pre>
+<p><b>Sürekli + yoklama</b> (adc_poll):</p>
+<pre><code>ADC0-&gt;CFG1 = ADC_CFG1_ADIV(2u);          // 8 bit, bus/4
+ADC0-&gt;SC3 = ADC_SC3_ADCO_MASK;           // sürekli dönüşüm
+ADC0-&gt;SC1[0u] = ADC_CHAN_POT1;           // başlat
+if (ADC0-&gt;SC1[0u] &amp; ADC_SC1_COCO_MASK) v = ADC0-&gt;R[0u];</code></pre>
+</div>
+</div>
+</div>
+
+<div class="card wide" id="uart">
+<h3>UART0 (bölüm 39) ve UART1/2 (bölüm 40) — BDH BDL C1 C2 S1 D C4</h3>
+<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))">
+<div>
+<div class="tw"><table>
+<thead><tr><th>Register</th><th>Alanlar</th></tr></thead>
+<tbody>
+<tr><td>BDH <span class="pg">725</span></td><td>LBKDIE 7 · RXEDGIE 6 · SBNS 5 (stop bit) · SBR[12:8] 4:0</td></tr>
+<tr><td>BDL <span class="pg">726</span></td><td>SBR[7:0] — BDH/BDL yalnız TE=RE=0 iken güncellenir</td></tr>
+<tr><td>C1 <span class="pg">726</span></td><td>LOOPS · M (9 bit) · PE (parite) · PT (tek/çift)</td></tr>
+<tr><td>C2 <span class="pg">728</span></td><td>TIE 7 · TCIE 6 · RIE 5 · ILIE 4 · <b>TE 3</b> · <b>RE 2</b> · RWU 1 · SBK 0</td></tr>
+<tr><td>S1 <span class="pg">729</span></td><td>TDRE 7 · TC 6 · RDRF 5 · IDLE 4 · OR 3 · NF 2 · FE 1 · PF 0</td></tr>
+<tr><td>D <span class="pg">734</span></td><td>veri; yaz = gönder, oku = al</td></tr>
+<tr><td>C4 (UART0) <span class="pg">736</span></td><td>OSR 4:0 (reset 01111 = ×16; 3..31 geçerli), M10, MAEN</td></tr>
+<tr><td>C5 (UART0) <span class="pg">737</span></td><td>TDMAE, RDMAE, BOTHEDGE, RESYNCDIS</td></tr>
+<tr><td>C4 (UART1/2) <span class="pg">760</span></td><td>TDMAS, RDMAS (DMA seçimi)</td></tr>
+</tbody></table></div>
+</div>
+<div>
+<ul>
+<li><b>UART0:</b> saat 48 MHz, baud = clk/((OSR+1)·SBR). TDRE <i>D yazınca</i>, RDRF <i>D okuyunca</i> silinir; OR/NF/FE/PF/IDLE <b>w1c</b> (OR=1 iken yeni veri alınmaz) <span class="pg">729</span> <span class="pg">730</span>.</li>
+<li><b>UART1/2:</b> saat bus 24 MHz, baud = clk/(16·SBR). Bayraklar “S1 oku + D oku/yaz” dizisiyle silinir; S1 salt-okunur <span class="pg">755</span>.</li>
+<li>Her iki tür ISR'de <code>UARTx-&gt;S1;</code> ile başlamak güvenli.</li>
+<li>TDRE reset'te 1 ve tampon boşken hep 1 → <b>TIE açık kalırsa kesme durmaz</b>; mesaj bitince <code>C2 = TE</code>.</li>
+<li>Meşgul kontrolü (demolar): <code>if (UART0-&gt;C2 &amp; UART_C2_TIE_MASK) return;</code></li>
+<li>Çerçeve 8N1 = 10 bit → 115200 Bd ≈ 11 520 bayt/s. LSB önce, start biti 0, stop biti 1.</li>
+<li>Mesaj kurma: <code>len += strcpy(&amp;msg[len], "pot: "); len += print_udec(&amp;msg[len], v);</code> (dönüş = uzunluk, NUL hariç). Terminal: <code>TERM_CUP(1,1)</code>, <code>TERM_EL(TERM_EL_ARG_CUR_TO_END)</code>, <code>TERM_CU_OFF</code>.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="card" id="lptmr">
+<h3>LPTMR0 — CSR, PSR, CMR, CNR</h3>
+<div class="tw"><table>
+<thead><tr><th>Register</th><th>Alanlar</th></tr></thead>
+<tbody>
+<tr><td>CSR <span class="pg">589</span></td><td>TCF 7 (w1c) · TIE 6 · TPS 5:4 · TPP 3 · TFC 2 · TMS 1 (0 zaman, 1 darbe sayma) · TEN 0</td></tr>
+<tr><td>PSR <span class="pg">590</span></td><td>PRESCALE 6:3 (/2<sup>n+1</sup>) · PBYP 2 · PCS 1:0</td></tr>
+<tr><td>CMR <span class="pg">592</span></td><td>karşılaştırma (16 bit); CNR = CMR olup artınca TCF</td></tr>
+<tr><td>CNR <span class="pg">592</span></td><td>sayaç (okumadan önce yazım gerekir)</td></tr>
+</tbody></table></div>
+<p class="note">TEN=0 sayacı ve TCF'yi sıfırlar; PSR/TMS/TFC yalnız TEN=0 iken değiştir. Hazır kodlar: <code>LPTMR_PSR_PRS_VAL_D256_F128</code>=7, <code>LPTMR_PSR_PCS_VAL_OSCERCLK</code>=3, <code>LPTMR_PSR_PCS_VAL_LPOCLK</code>=1.</p>
+</div>
+
+<div class="card" id="systick">
+<h3>SysTick — CTRL, LOAD, VAL</h3>
+<div class="tw"><table>
+<thead><tr><th>Register</th><th>Alanlar</th></tr></thead>
+<tbody>
+<tr><td>CTRL</td><td>COUNTFLAG 16 (okuyunca silinir) · CLKSOURCE 2 (1 = 48 MHz, 0 = 3 MHz) · TICKINT 1 · ENABLE 0</td></tr>
+<tr><td>LOAD</td><td>24 bit yeniden yükleme (N−1)</td></tr>
+<tr><td>VAL</td><td>anlık; herhangi bir yazım sıfırlar ve COUNTFLAG'i siler</td></tr>
+</tbody></table></div>
+<p class="note">Makrolar: <code>SysTick_CTRL_ENABLE_Msk</code>, <code>SysTick_CTRL_TICKINT_Msk</code>, <code>SysTick_CTRL_CLKSOURCE_Msk</code>, <code>SysTick_CTRL_COUNTFLAG_Msk</code>. Çekirdek istisnası: <code>SysTick_IRQn</code> = −1, NVIC_EnableIRQ gerekmez. KL25 kılavuzunda yalnız saat notu var <span class="pg">51</span>.</p>
+</div>
+
+<div class="card" id="dac">
+<h3>DAC0 — DAT[0], C0, C1, SR (12 bit, çıkış PTE30 = J13)</h3>
+<div class="tw"><table>
+<thead><tr><th>Register</th><th>Alanlar</th></tr></thead>
+<tbody>
+<tr><td>DAT[n].DATL / DATH <span class="pg">539</span></td><td>12 bit veri (DATA0 alt 8, DATA1 üst 4)</td></tr>
+<tr><td>C0 <span class="pg">541</span></td><td><b>DACEN 7</b> · DACRFS 6 (0 = DACREF_1, 1 = DACREF_2) · DACTRGSEL 5 · DACSWTRG 4 · LPEN 3 · DACBTIEN 1 · DACBBIEN 0</td></tr>
+<tr><td>C1 <span class="pg">542</span></td><td>DMAEN · DACBFMD · DACBFEN (tampon)</td></tr>
+<tr><td>SR <span class="pg">540</span></td><td>DACBFRPTF, DACBFRPBF (demo 0 yazarak siler: <code>DAC0-&gt;SR &amp;= ~DAC_SR_DACBFRPTF_MASK;</code>)</td></tr>
+</tbody></table></div>
+<pre><code>DAC0-&gt;C0 = DAC_C0_DACEN_MASK;
+#define DAC0_DAT0 (*((volatile uint16_t *) 0x4003F000ul))   // demolar: 16 bit tek yazım
+DAC0_DAT0 = 2048u;                                          // ≈ Vref/2
+/* alternatif: DAC0-&gt;DAT[0].DATL = v &amp; 0xFFu; DAC0-&gt;DAT[0].DATH = v &gt;&gt; 8u; */</code></pre>
+<p class="note">V<sub>out</sub> = V<sub>in</sub> · (1 + DAT) / 4096 <span class="pg">539</span>.</p>
+</div>
+
+<div class="card" id="cmp">
+<h3>CMP0 — CR0, CR1, FPR, SCR, DACCR, MUXCR</h3>
+<div class="tw"><table>
+<thead><tr><th>Register</th><th>Alanlar</th></tr></thead>
+<tbody>
+<tr><td>CR0 <span class="pg">514</span></td><td>FILTER_CNT (örnek sayısı), HYSTCTR</td></tr>
+<tr><td>CR1 <span class="pg">515</span></td><td>SE, WE, TRIGM, PMODE, INV, COS, <b>OPE</b> (çıkış pini), <b>EN</b></td></tr>
+<tr><td>FPR <span class="pg">517</span></td><td>FILT_PER (filtre örnekleme periyodu, bus çevrimi)</td></tr>
+<tr><td>SCR <span class="pg">517</span></td><td>DMAEN · IER (yükselen kesme) · IEF (düşen) · CFR/CFF (w1c) · COUT</td></tr>
+<tr><td>DACCR <span class="pg">518</span></td><td>DACEN · VRSEL · VOSEL 5:0 → DACO = V<sub>in</sub>/64 · (VOSEL+1)</td></tr>
+<tr><td>MUXCR <span class="pg">519</span></td><td>PSEL (+ giriş), MSEL (− giriş): IN0 PTC6 (J16) · IN1 PTC7 (J17) · IN2 PTC8 · IN3 PTC9 · IN4 PTE30/DAC0 · IN5 PTE29 (J12) · <b>IN7 = 6 bit DAC</b></td></tr>
+</tbody></table></div>
+<pre><code>CMP0-&gt;DACCR = CMP_DACCR_DACEN_MASK | CMP_DACCR_VOSEL(0x20u);  // ≈ Vin/2
+CMP0-&gt;MUXCR = CMP_MUXCR_PSEL(4u) | CMP_MUXCR_MSEL(7u);       // + = DAC0 çıkışı, − = 6 bit DAC
+CMP0-&gt;SCR   = CMP_SCR_IER_MASK;                               // yükselen kenar kesmesi
+CMP0-&gt;CR1   = CMP_CR1_OPE_MASK | CMP_CR1_EN_MASK;            // çıkış PTC5 (MUX 6) = J15</code></pre>
+</div>
+
+<div class="card" id="spi">
+<h3>SPI0/SPI1 — C1, C2, BR, S, D</h3>
+<div class="tw"><table>
+<thead><tr><th>Register</th><th>Alanlar</th></tr></thead>
+<tbody>
+<tr><td>C1 <span class="pg">661</span></td><td>SPIE · <b>SPE</b> · SPTIE · <b>MSTR</b> · CPOL · CPHA · SSOE · LSBFE</td></tr>
+<tr><td>C2 <span class="pg">663</span></td><td>SPMIE · TXDMAE · MODFEN · BIDIROE · RXDMAE · SPISWAI · SPC0</td></tr>
+<tr><td>BR <span class="pg">664</span></td><td>SPPR (÷1..8), SPR (÷2..512): baud = f / ((SPPR+1)·2<sup>SPR+1</sup>) <span class="pg">676</span></td></tr>
+<tr><td>S <span class="pg">665</span></td><td>SPRF (alım dolu) · SPMF · SPTEF (gönderim boş) · MODF</td></tr>
+<tr><td>D <span class="pg">667</span></td><td>veri</td></tr>
+</tbody></table></div>
+<pre><code>SPI1-&gt;BR = SPI_BR_SPPR(5u) | SPI_BR_SPR(2u);      // 48 MHz/(6·8) = 1 MHz (SPI1 = fsys)
+SPI1-&gt;C1 = SPI_C1_SPE_MASK | SPI_C1_MSTR_MASK;    // master, mod 0
+GPIOE-&gt;PCOR = 1ul &lt;&lt; 4u;                          // CS (PTE4) düşük
+SPI1-&gt;S; SPI1-&gt;D = tx;
+while (!(SPI1-&gt;S &amp; SPI_S_SPRF_MASK));
+rx = SPI1-&gt;D;
+GPIOE-&gt;PSOR = 1ul &lt;&lt; 4u;                          // CS yüksek</code></pre>
+<p class="note">SPI0 bus (24 MHz), SPI1 sistem saati (48 MHz) ile çalışır (kılavuz 3.9.2.1). SPI: senkron, tam çift yönlü, MSB önce, CS ile seçim; CPOL/CPHA = 0 olağan.</p>
+</div>
+
+<div class="card" id="i2c">
+<h3>I2C0/I2C1 — F, C1, S, D</h3>
+<div class="tw"><table>
+<thead><tr><th>Register</th><th>Alanlar</th></tr></thead>
+<tbody>
+<tr><td>F <span class="pg">691</span></td><td>MULT, ICR → hız. Şablon: <code>IIC_ICR_VAL_400KHZ</code>=0x11, <code>IIC_ICR_VAL_100KHZ</code>=0x1F (≈97 kHz), <code>IIC_ICR_VAL_10KHZ</code>=0x3D</td></tr>
+<tr><td>C1 <span class="pg">692</span></td><td>IICEN · IICIE · MST (1 yazınca START, 0 yazınca STOP) · TX · TXAK · RSTA (tekrarlı START)</td></tr>
+<tr><td>S <span class="pg">694</span></td><td>TCF · IAAS · BUSY · ARBL · SRW · <b>IICIF (w1c)</b> · RXAK (1 = NACK)</td></tr>
+<tr><td>D <span class="pg">695</span></td><td>veri</td></tr>
+</tbody></table></div>
+<pre><code>I2C1-&gt;C1 = I2C_C1_IICEN_MASK | I2C_C1_MST_MASK | I2C_C1_TX_MASK;   // START
+I2C1-&gt;D = (0x50u &lt;&lt; 1u) | 0u;                                       // adres + W
+while (!(I2C1-&gt;S &amp; I2C_S_IICIF_MASK));
+I2C1-&gt;S = I2C_S_IICIF_MASK;                                         // flag sil
+if (I2C1-&gt;S &amp; I2C_S_RXAK_MASK) { /* NACK */ }
+I2C1-&gt;C1 = I2C_C1_IICEN_MASK;                                       // STOP
+while (I2C1-&gt;S &amp; I2C_S_BUSY_MASK);</code></pre>
+<p class="note">I2C: senkron, yarı çift yönlü, açık-drenaj + pull-up (2.2–4.7k), 7 bit adres + R/W, her bayt ACK, MSB önce. Hazır: <code>iic_bus_start</code>, <code>iic_bus_tx</code>, <code>iic_bus_rx</code>, <code>iic_bus_repstart</code>, <code>iic_bus_stop</code>, <code>IIC_MAKE_ADDR_WR(a)</code>.</p>
+</div>
+
+<div class="card" id="dma">
+<h3>DMA / DMAMUX — CHCFG, SAR, DAR, DSR_BCR, DCR</h3>
+<div class="tw"><table>
+<thead><tr><th>Register</th><th>Alanlar</th></tr></thead>
+<tbody>
+<tr><td>DMAMUX0-&gt;CHCFG[n] <span class="pg">339</span></td><td>ENBL · TRIG (PIT periyodik) · SOURCE 5:0</td></tr>
+<tr><td>DMA0-&gt;DMA[n].SAR / DAR <span class="pg">353</span></td><td>kaynak / hedef adresi</td></tr>
+<tr><td>DSR_BCR <span class="pg">355</span></td><td>DONE (1 yaz → tüm durum silinir) · BSY · REQ · BED/BES/CE · BCR 23:0 (bayt sayısı)</td></tr>
+<tr><td>DCR <span class="pg">357</span></td><td>EINT · ERQ · CS · AA · EADREQ · SINC · SSIZE · DINC · DSIZE · START · SMOD/DMOD · D_REQ · LINKCC</td></tr>
+</tbody></table></div>
+<p class="note">SSIZE/DSIZE: 0 = 32 bit · 1 = 8 bit · 2 = 16 bit. ERQ = çevre birimi isteği, CS = istek başına tek aktarım, D_REQ = BCR bitince ERQ'yu sil, START = yazılımla başlat.</p>
+<pre><code>DMA0-&gt;DMA[0u].SAR = (uint32_t) sin_lut;
+DMA0-&gt;DMA[0u].DAR = 0x4003F000ul;                                   // DAC0 DAT0
+DMA0-&gt;DMA[0u].DSR_BCR = DMA_DSR_BCR_BCR(2u * SIN_LUT_DATA_LEN);
+DMA0-&gt;DMA[0u].DCR = DMA_DCR_EINT_MASK | DMA_DCR_ERQ_MASK | DMA_DCR_CS_MASK |
+        DMA_DCR_SINC_MASK | DMA_DCR_SSIZE(2u) | DMA_DCR_DSIZE(2u) | DMA_DCR_D_REQ_MASK;
+DMAMUX0-&gt;CHCFG[0u] = DMAMUX_CHCFG_ENBL_MASK | DMAMUX_CHCFG_SOURCE(54u);  // TPM0 overflow
+TPM0-&gt;SC = TPM_SC_DMA_MASK | TPM_SC_CMOD(1u) | TPM_SC_PS(1u);
+/* DMA0_IRQHandler: DMA0-&gt;DMA[0u].DSR_BCR = DMA_DSR_BCR_DONE_MASK; + yeniden kur */</code></pre>
+</div>
+
+<div class="card" id="cop">
+<h3>COP watchdog ve yardımcılar</h3>
+<ul>
+<li><code>wdog_init(WDOG_CONF_LPOCLK_1024_CYCLES)</code> → <code>SIM-&gt;COPC = SIM_COPC_COPT(3)</code>, ≈ 1.024 s (LPO 1 kHz). Diğerleri: <code>_32_CYCLES</code>, <code>_256_CYCLES</code>, <code>WDOG_CONF_BUSCLK_8192_CYCLES</code> …</li>
+<li><code>wdog_refresh()</code> → <code>SIM-&gt;SRVCOP = 0x55; SIM-&gt;SRVCOP = 0xAA;</code></li>
+<li><code>led_init()</code> (LED1–8 GPIO, sönük), <code>led_rgb_init()</code> (RGB PWM, MOD 2399, /2), <code>led_bindisp(v)</code> (8 LED ikili), <code>led_bgraph(n)</code> (çubuk), <code>btn_init()</code>, <code>btn_get(id)</code>.</li>
+<li><code>wait_bm(WAIT_BM_100MSEC_FSYS48M, 1u)</code> SysTick ile bekler (2. argüman: bekerken wdog yenile).</li>
+<li><code>delay(cnt)</code>: döngü gecikmesi; fsys 48 MHz'te 1k ≈ 62.8 µs, 10k ≈ 625 µs, 100k ≈ 6.25 ms (delay.txt).</li>
+</ul>
+</div>
+
+</div>
+</section>
+
+<!-- ================================================================ KART KAYNAKLARI -->
+<section id="kart">
+<h2>Kart kaynakları (FRDM-KL25Z + dock) — res_alloc*.h, led.c, btn.c</h2>
+<div class="grid">
+
+<div class="card" id="k-led">
+<h3>LED1..LED8 ve RGB LED (hepsi aktif düşük)</h3>
+<div class="tw"><table>
+<thead><tr><th>LED</th><th>Pin</th><th>GPIO maske</th><th>PWM / MUX</th></tr></thead>
+<tbody>
+<tr><td>LED1</td><td>PTB8</td><td><code>GPIOB</code>, <code>1ul &lt;&lt; 8u</code></td><td>—</td></tr>
+<tr><td>LED2</td><td>PTB9</td><td><code>GPIOB</code>, <code>1ul &lt;&lt; 9u</code></td><td>—</td></tr>
+<tr><td>LED3</td><td>PTB10</td><td><code>GPIOB</code>, <code>1ul &lt;&lt; 10u</code></td><td>—</td></tr>
+<tr><td>LED4</td><td>PTB11</td><td><code>GPIOB</code>, <code>1ul &lt;&lt; 11u</code></td><td>—</td></tr>
+<tr><td>LED5</td><td>PTC10</td><td><code>GPIOC</code>, <code>1ul &lt;&lt; 10u</code></td><td>—</td></tr>
+<tr><td>LED6</td><td>PTC11</td><td><code>GPIOC</code>, <code>1ul &lt;&lt; 11u</code></td><td>—</td></tr>
+<tr><td>LED7</td><td>PTC12</td><td><code>GPIOC</code>, <code>1ul &lt;&lt; 12u</code></td><td>—</td></tr>
+<tr><td>LED8</td><td>PTC13</td><td><code>GPIOC</code>, <code>1ul &lt;&lt; 13u</code></td><td>—</td></tr>
+<tr><td>RGB kırmızı (LEDR)</td><td>PTB18</td><td><code>GPIOB</code>, <code>1ul &lt;&lt; 18u</code></td><td>TPM2_CH0, MUX 3</td></tr>
+<tr><td>RGB yeşil (LEDG)</td><td>PTB19</td><td><code>GPIOB</code>, <code>1ul &lt;&lt; 19u</code></td><td>TPM2_CH1, MUX 3</td></tr>
+<tr><td>RGB mavi (LEDB)</td><td>PTD1</td><td><code>GPIOD</code>, <code>1ul &lt;&lt; 1u</code></td><td>TPM0_CH1, MUX 4</td></tr>
+</tbody></table></div>
+<p class="note">LED1–4 = dock “low” grubu (PORTB 8..11), LED5–8 = “high” grubu (PORTC 10..13). <code>led_bindisp(v)</code>: bit0 → LED1 … bit7 → LED8. PWM ile LED parlaklığı CnV ile artsın istenirse <b>low-true</b> (MSB|ELSA). Sabitler: <code>IOMASK_LEDR</code>, <code>GPIO_LEDR</code>, <code>PORT_LEDR</code>, <code>IOIND_LEDR</code>, <code>TPM_LEDRG</code>, <code>TPMCH_LEDR</code>=0, <code>TPMCH_LEDG</code>=1, <code>TPM_LEDB</code>=TPM0, <code>TPMCH_LEDB</code>=1.</p>
+</div>
+
+<div class="card" id="k-btn">
+<h3>BTN1..BTN4, POT1/POT2</h3>
+<div class="tw"><table>
+<thead><tr><th>Kaynak</th><th>Pin</th><th>Ayrıntı</th></tr></thead>
+<tbody>
+<tr><td>BTN1</td><td>PTA4</td><td><code>PORTA</code>/<code>GPIOA</code>, bit 4; reset MUX = NMI (ALT7) → <code>MUX(1)</code>; ALT3 = TPM0_CH1</td></tr>
+<tr><td>BTN2</td><td>PTA5</td><td>bit 5; ALT3 = TPM0_CH2</td></tr>
+<tr><td>BTN3</td><td>PTA12</td><td>bit 12; ALT3 = TPM1_CH0 <span class="chk">doğrula</span></td></tr>
+<tr><td>BTN4</td><td>PTA13</td><td>bit 13; ALT3 = TPM1_CH1 <span class="chk">doğrula</span></td></tr>
+<tr><td>POT1</td><td>PTC2</td><td>ADC0_SE11 → <code>ADC_CHAN_POT1</code> = <b>11</b></td></tr>
+<tr><td>POT2</td><td>PTB2</td><td>ADC0_SE12 → <code>ADC_CHAN_POT2</code> = <b>12</b></td></tr>
+<tr><td>İç sıcaklık</td><td>—</td><td><code>ADC_CHAN_TEMP</code> = 26</td></tr>
+<tr><td>Bandgap 1 V</td><td>—</td><td><code>ADC_CHAN_BGAP</code> = 27 (<code>PMC-&gt;REGSC = PMC_REGSC_BGBE_MASK</code>; SystemInit'te açık)</td></tr>
+</tbody></table></div>
+<p class="note">Butonlar: 12k harici pull-up, basınca 0 → kesme <code>PORTA_IRQn</code>, “basma” = düşen kenar (IRQC 10). Hepsi PORTA'da: tek ISR'de <code>if (PORTA-&gt;ISFR &amp; (1ul &lt;&lt; 13u))</code> ile hangisi ayır. Sabitler: <code>PORT_BTN4</code>, <code>GPIO_BTN4</code>, <code>IOIND_BTN4</code>=13, <code>IOMASK_BTN4</code>. Dock şemasında BTN_EN / POT_EN DIP anahtarları var (SW2/SW7) — buton/pot tepki vermezse bak <span class="chk">doğrula</span>.</p>
+</div>
+
+<div class="card" id="k-bnc">
+<h3>BNC J8..J17 ve TMP05 (pinmux.txt)</h3>
+<div class="tw"><table>
+<thead><tr><th>J</th><th>Pin</th><th>ADC / analog (MUX 0)</th><th>Dijital ALT</th></tr></thead>
+<tbody>
+<tr><td>J8</td><td>PTE20</td><td>SE0 / DP0 (<code>ADC_CHAN_J8</code>=0)</td><td>TPM1_CH0 = 3</td></tr>
+<tr><td>J9</td><td>PTE21</td><td>SE4a / DM0 (<code>ADC_CHAN_J9</code>=4)</td><td>TPM1_CH1 = 3</td></tr>
+<tr><td>J10</td><td>PTE22</td><td>SE3 / DP3 (<code>ADC_CHAN_J10</code>=3)</td><td>TPM2_CH0 = 3</td></tr>
+<tr><td>J11</td><td>PTE23</td><td>SE7a / DM3 (<code>ADC_CHAN_J11</code>=7)</td><td>TPM2_CH1 = 3</td></tr>
+<tr><td>J12</td><td>PTE29</td><td>SE4b, CMP0_IN5</td><td>TPM0_CH2 = 3, TPM_CLKIN0 = 4</td></tr>
+<tr><td>J13</td><td>PTE30</td><td>SE23, CMP0_IN4, <b>DAC0_OUT</b></td><td>TPM0_CH3 = 3, TPM_CLKIN1 = 4</td></tr>
+<tr><td>J14</td><td>PTC0</td><td>SE14</td><td>EXTRG_IN = 3, CMP0_OUT = 5</td></tr>
+<tr><td>J15</td><td>PTC5</td><td>—</td><td>LPTMR0_ALT2 = 3, CMP0_OUT = 6</td></tr>
+<tr><td>J16</td><td>PTC6</td><td>CMP0_IN0</td><td>EXTRG_IN = 3</td></tr>
+<tr><td>J17</td><td>PTC7</td><td>CMP0_IN1</td><td>—</td></tr>
+<tr><td>TMP05</td><td>PTE31</td><td>—</td><td>TPM0_CH4 = 3</td></tr>
+</tbody></table></div>
+<p class="note">Fark kanalları: J8–J9 = <code>ADC_CHAN_DIFF_J8_J9</code> 0, J10–J11 = 3 (SC1 DIFF=1). SE4b için CFG2 MUXSEL=1.</p>
+</div>
+
+<div class="card" id="k-com">
+<h3>Haberleşme pinleri ve adresler</h3>
+<div class="tw"><table>
+<thead><tr><th>Arabirim</th><th>Pinler (MUX)</th><th>Not</th></tr></thead>
+<tbody>
+<tr><td>UART0 (OpenSDA sanal COM)</td><td>RX PTA1, TX PTA2 (MUX 2)</td><td>48 MHz; <code>PORT_UART0_RX/TX</code></td></tr>
+<tr><td>UART1 (dock RS232)</td><td>RX PTC3, TX PTC4 (MUX 3)</td><td>24 MHz; demoların çoğu</td></tr>
+<tr><td>UART2</td><td>RX PTD4, TX PTD5 (MUX 3)</td><td>24 MHz</td></tr>
+<tr><td>I2C1 (sensör + FRAM)</td><td>SCL PTE1, SDA PTE0 (MUX 6)</td><td>FRAM 0x50..0x57, nabız 0x57, mesafe 0x29</td></tr>
+<tr><td>I2C0 (ekran)</td><td>SCL PTC8, SDA PTC9 (MUX 2); alt. PTB0/PTB1</td><td>ekran 0x3C</td></tr>
+<tr><td>I2C0 (FRDM ivmeölçer)</td><td>PTE24 / PTE25</td><td>0x1D; INT1 PTA14, INT2 PTA15</td></tr>
+<tr><td>SPI1 (dock ivmeölçer)</td><td>MISO PTD7 (2), MOSI PTE3 (5), SCK PTE2 (2), CS PTE4 GPIO</td><td>INT1 PTD6 (PORTD), RST PTE5</td></tr>
+<tr><td>TSI kaydırıcı</td><td>kanal 9 (sol), 10 (sağ)</td><td>PTB16 / PTB17</td></tr>
+<tr><td>Dock kesme hatları</td><td>nabız INT PTA16, mesafe INT PTA17, XSDN PTC17</td><td></td></tr>
+</tbody></table></div>
+</div>
+
+<div class="card" id="k-tpm">
+<h3>TPM kanal → pin (MUX)</h3>
+<div class="tw"><table>
+<thead><tr><th>Kanal</th><th>Pin seçenekleri</th></tr></thead>
+<tbody>
+<tr><td>TPM0_CH0</td><td>PTD0 (4), PTE24 (3), PTC1 (4), PTA3 (3)</td></tr>
+<tr><td>TPM0_CH1</td><td><b>PTD1 (4) mavi LED</b>, PTA4 (3) BTN1, PTE25 (3), PTC2 (4)</td></tr>
+<tr><td>TPM0_CH2</td><td><b>PTE29 (3) J12</b>, PTA5 (3), PTD2 (4), PTC3 (4)</td></tr>
+<tr><td>TPM0_CH3</td><td><b>PTE30 (3) J13</b>, PTD3 (4), PTC4 (4)</td></tr>
+<tr><td>TPM0_CH4</td><td><b>PTE31 (3) TMP05</b>, PTD4 (4), PTC8 (3)</td></tr>
+<tr><td>TPM0_CH5</td><td>PTD5 (4), PTC9 (3), PTA0 (3)</td></tr>
+<tr><td>TPM1_CH0</td><td><b>PTE20 (3) J8</b>, PTB0 (3), PTA12 (3)</td></tr>
+<tr><td>TPM1_CH1</td><td><b>PTE21 (3) J9</b>, PTB1 (3), PTA13 (3)</td></tr>
+<tr><td>TPM2_CH0</td><td><b>PTB18 (3) kırmızı LED</b>, PTE22 (3) J10, PTB2 (3), PTA1 (3)</td></tr>
+<tr><td>TPM2_CH1</td><td><b>PTB19 (3) yeşil LED</b>, PTE23 (3) J11, PTB3 (3), PTA2 (3)</td></tr>
+</tbody></table></div>
+<p class="note">Kalın olanlar demolarda kullanılmış/doğrulanmış. Diğer ALT numaraları kılavuz pin tablosundan (<span class="pg">161</span>–<span class="pg">164</span>); metin çıkarımı karışık olduğundan kalın olmayanlar <span class="chk">doğrula</span>.</p>
+</div>
+
+</div>
+</section>
+
+<!-- ================================================================ ÇÖZÜLMÜŞ ÖRNEKLER -->
+<section id="ornek">
+<h2>Çözülmüş örnek görevler</h2>
+<div class="grid">
+
+<div class="card wide" id="ex-a">
+<h3>Örnek A — test_example (UART0 '1'/'0' → LED1; BTN1 R/G/B seçer; POT1 25 Hz örneklenir; ADC → TPM CnV)</h3>
+<div class="tw"><table>
+<thead><tr><th>Görev</th><th>İstenen</th><th>Satır</th><th>Gerekçe</th></tr></thead>
+<tbody>
+<tr><td>1 <span class="pg">762</span></td><td>115200 Bd için SBR (modül saati 48 MHz)</td><td><code>#define UART_SBR_VAL 26u</code></td><td>48e6/(16·115200) = 26.04 → 26 (115 385 Bd, +%0.16). UART0 saati PLL/2 = 48 MHz, OSR = 15 → ×16.</td></tr>
+<tr><td>2 <span class="pg">581</span></td><td>25 Hz periyot (modül saati 24 MHz)</td><td><code>#define POT_MEAS_PERIOD 960000ul</code></td><td>24e6/25 = 960 000 sayım; −1 Görev 8'de LDVAL'e yazılırken.</td></tr>
+<tr><td>3 <span class="pg">186</span></td><td>BTN1 kesme bayrağını sil</td><td><code>PORTA-&gt;ISFR = 1ul &lt;&lt; 4u;</code></td><td>BTN1 = PTA4; ISFR w1c, yalnız bit 4. Silmezsek ISR durmadan tekrar girer.</td></tr>
+<tr><td>4a <span class="pg">776</span></td><td>LED6 söndür</td><td><code>GPIOC-&gt;PSOR = 1ul &lt;&lt; 11u;</code></td><td>LED6 = PTC11, aktif düşük → pini 1 yapmak söndürür.</td></tr>
+<tr><td>4b <span class="pg">776</span></td><td>LED6 yak</td><td><code>GPIOC-&gt;PCOR = 1ul &lt;&lt; 11u;</code></td><td>pini 0 yap → akım akar → yanar. (LED6/7/8 = seçili renk göstergesi R/G/B.)</td></tr>
+<tr><td>5a <span class="pg">552</span></td><td>TPM2: iç saat (CMOD=01), /8</td><td><code>TPM2-&gt;SC = TPM_SC_CMOD(1u) | TPM_SC_PS(3u);</code></td><td>PS 011 = /8 → 6 MHz tick; MOD reset 0xFFFF → 91.55 Hz PWM; 16 bit ADC sonucu doğrudan CnV olur.</td></tr>
+<tr><td>5b <span class="pg">552</span></td><td>aynısı TPM0</td><td><code>TPM0-&gt;SC = TPM_SC_CMOD(1u) | TPM_SC_PS(3u);</code></td><td>mavi LED TPM0_CH1 (PTD1 MUX 4).</td></tr>
+<tr><td>6 <span class="pg">465</span></td><td>16 bit + saat /4</td><td><code>ADC0-&gt;CFG1 = ADC_CFG1_ADIV(2u) | ADC_CFG1_MODE(3u);</code></td><td>ADIV 10 = /4, MODE 11 = 16 bit; ADICLK 00 = bus → ADCK 6 MHz.</td></tr>
+<tr><td>7 <span class="pg">463</span></td><td>kesme + POT1 girişi</td><td><code>ADC0-&gt;SC1[0u] = ADC_SC1_AIEN_MASK | ADC_CHAN_POT1;</code></td><td>AIEN bit 6; ADCH = 11 (PTC2 SE11). SC2 ADTRG=1 olduğundan yazım dönüşümü başlatmaz, PIT1 tetikler. (<code>ADC_SC1_ADCH(11u)</code> eşdeğer.)</td></tr>
+<tr><td>8 <span class="pg">578</span></td><td>PIT1 yükleme değeri</td><td><code>PIT-&gt;CHANNEL[1u].LDVAL = POT_MEAS_PERIOD - 1u;</code></td><td>LDVAL'den 0'a sayar → N = LDVAL+1. SOPT7 TRGSEL(5) = PIT tetik 1.</td></tr>
+<tr><td>9 <span class="pg">753</span></td><td>alıcı + alım kesmesi</td><td><code>UART0-&gt;C2 = UART_C2_RIE_MASK | UART_C2_RE_MASK;</code></td><td>RE bit 2, RIE bit 5; RDRF=1 olunca UART0_IRQHandler; ISR'de S1 + D okunur.</td></tr>
+</tbody></table></div>
+<details><summary>Akış (anlatım için)</summary>
+<ul>
+<li>main: LED6 (PTC11) yanık, LED7/LED8 sönük, LED1 (PTB8) sönük; hepsi GPIO çıkış.</li>
+<li>BTN1 (PTA4) IRQC(10) düşen kenar → PORTA ISR: seçim R→G→B→R döner, LED6/7/8 hangisi seçili gösterir.</li>
+<li>PTB18/PTB19 MUX 3 = TPM2 CH0/CH1, PTD1 MUX 4 = TPM0 CH1; kanallar MSB|ELSA (low-true, LED aktif düşük → parlaklık ∝ CnV).</li>
+<li>ADC: 16 bit, HW tetik (SC2 ADTRG), SOPT7 = ALTTRGEN | TRGSEL(5) → PIT kanal 1 her 40 ms dönüşüm başlatır; PIT'in kesmesi yok (yalnız TEN).</li>
+<li>ADC ISR: R[0] okunur (COCO silinir) → seçili rengin CnV'sine yazılır.</li>
+<li>UART0: PTA1 MUX 2 (RX), 115200 Bd; '1' → LED1 yak (PCOR), '0' → söndür (PSOR).</li>
+</ul></details>
+<details><summary>Tam çözüm kodu</summary>
+<pre><code>#include "MKL25Z4.h"
+#include "soc_def.h"
+#include "res_alloc.h"
+#include "wdog.h"
+
+#define PORTA_EXPT_PRI		2u
+#define ADC_EXPT_PRI		2u
+#define UART0_EXPT_PRI		3u
+
+//TASK 1  sbr, 115200 Bd, 48 MHz (refman 762)
+#define UART_SBR_VAL		26u
+//TASK 2  period, 25 Hz, 24 MHz (refman 581)
+#define POT_MEAS_PERIOD		960000ul
+
+typedef enum { LED_SEL_RED, LED_SEL_GREEN, LED_SEL_BLUE } LED_SEL;
+LED_SEL led_sel = LED_SEL_RED;
+
+void __attribute__ ((interrupt)) PORTA_IRQHandler(void)
+{
+	//TASK 3  clear btn1 flag (refman 186)
+	PORTA-&gt;ISFR = 1ul &lt;&lt; 4u;
+
+	switch (led_sel) {
+	case LED_SEL_RED:
+		led_sel = LED_SEL_GREEN;
+		//TASK 4.1  led6 off (refman 776)
+		GPIOC-&gt;PSOR = 1ul &lt;&lt; 11u;
+		GPIOC-&gt;PCOR = 1ul &lt;&lt; 12u;
+		break;
+	case LED_SEL_GREEN:
+		led_sel = LED_SEL_BLUE;
+		GPIOC-&gt;PSOR = 1ul &lt;&lt; 12u;
+		GPIOC-&gt;PCOR = 1ul &lt;&lt; 13u;
+		break;
+	case LED_SEL_BLUE:
+		led_sel = LED_SEL_RED;
+		GPIOC-&gt;PSOR = 1ul &lt;&lt; 13u;
+		//TASK 4.2  led6 on (refman 776)
+		GPIOC-&gt;PCOR = 1ul &lt;&lt; 11u;
+		break;
+	default:
+		break;
+	}
+}
+
+void __attribute__ ((interrupt)) UART0_IRQHandler(void)
+{
+	UART0-&gt;S1;
+	switch (UART0-&gt;D) {
+	case '1': GPIOB-&gt;PCOR = 1ul &lt;&lt; 8u; break;
+	case '0': GPIOB-&gt;PSOR = 1ul &lt;&lt; 8u; break;
+	default: break;
+	}
+}
+
+void __attribute__ ((interrupt)) ADC0_IRQHandler(void)
+{
+	switch (led_sel) {
+	case LED_SEL_RED:   TPM2-&gt;CONTROLS[0u].CnV = ADC0-&gt;R[0u]; break;
+	case LED_SEL_GREEN: TPM2-&gt;CONTROLS[1u].CnV = ADC0-&gt;R[0u]; break;
+	case LED_SEL_BLUE:  TPM0-&gt;CONTROLS[1u].CnV = ADC0-&gt;R[0u]; break;
+	default:            ADC0-&gt;R[0u]; break;
+	}
+}
+
+int main(void)
+{
+	wdog_init(WDOG_CONF_LPOCLK_1024_CYCLES);
+
+	GPIOC-&gt;PCOR = 1ul &lt;&lt; 11u;  GPIOC-&gt;PDDR |= 1ul &lt;&lt; 11u;  PORTC-&gt;PCR[11u] = PORT_PCR_MUX(1u);
+	GPIOC-&gt;PSOR = 1ul &lt;&lt; 12u;  GPIOC-&gt;PDDR |= 1ul &lt;&lt; 12u;  PORTC-&gt;PCR[12u] = PORT_PCR_MUX(1u);
+	GPIOC-&gt;PSOR = 1ul &lt;&lt; 13u;  GPIOC-&gt;PDDR |= 1ul &lt;&lt; 13u;  PORTC-&gt;PCR[13u] = PORT_PCR_MUX(1u);
+	GPIOB-&gt;PSOR = 1ul &lt;&lt; 8u;   GPIOB-&gt;PDDR |= 1ul &lt;&lt; 8u;   PORTB-&gt;PCR[8u]  = PORT_PCR_MUX(1u);
+
+	NVIC_SetPriority(PORTA_IRQn, PORTA_EXPT_PRI);
+	NVIC_EnableIRQ(PORTA_IRQn);
+	PORTA-&gt;PCR[4u] = PORT_PCR_IRQC(10u) | PORT_PCR_MUX(1u);
+
+	PORTB-&gt;PCR[18u] = PORT_PCR_MUX(3u);
+	PORTB-&gt;PCR[19u] = PORT_PCR_MUX(3u);
+	PORTD-&gt;PCR[1u]  = PORT_PCR_MUX(4u);
+
+	TPM2-&gt;CONTROLS[0u].CnSC = TPM_CnSC_MSB_MASK | TPM_CnSC_ELSA_MASK;
+	TPM2-&gt;CONTROLS[1u].CnSC = TPM_CnSC_MSB_MASK | TPM_CnSC_ELSA_MASK;
+	//TASK 5.1  CMOD=01, /8, tpm2 (refman 552)
+	TPM2-&gt;SC = TPM_SC_CMOD(1u) | TPM_SC_PS(3u);
+	TPM0-&gt;CONTROLS[1u].CnSC = TPM_CnSC_MSB_MASK | TPM_CnSC_ELSA_MASK;
+	//TASK 5.2  same for tpm0 (refman 552)
+	TPM0-&gt;SC = TPM_SC_CMOD(1u) | TPM_SC_PS(3u);
+
+	NVIC_SetPriority(ADC0_IRQn, ADC_EXPT_PRI);
+	NVIC_EnableIRQ(ADC0_IRQn);
+	//TASK 6  16 bit, clock /4 (refman 465)
+	ADC0-&gt;CFG1 = ADC_CFG1_ADIV(2u) | ADC_CFG1_MODE(3u);
+	ADC0-&gt;SC2 = ADC_SC2_ADTRG_MASK;
+	//TASK 7  aien + pot1 (refman 463)
+	ADC0-&gt;SC1[0u] = ADC_SC1_AIEN_MASK | ADC_CHAN_POT1;
+
+	SIM-&gt;SOPT7 = SIM_SOPT7_ADC0ALTTRGEN_MASK | SIM_SOPT7_ADC0TRGSEL(5u);
+	PIT-&gt;MCR = PIT_MCR_FRZ_MASK;
+	//TASK 8  pit1 load value (refman 578)
+	PIT-&gt;CHANNEL[1u].LDVAL = POT_MEAS_PERIOD - 1u;
+	PIT-&gt;CHANNEL[1u].TCTRL = PIT_TCTRL_TEN_MASK;
+
+	PORTA-&gt;PCR[1u] = PORT_PCR_MUX(2u);
+	NVIC_SetPriority(UART0_IRQn, UART0_EXPT_PRI);
+	NVIC_EnableIRQ(UART0_IRQn);
+	UART0-&gt;BDH = UART_BDH_SBR(UART_SBR_VAL &gt;&gt; 8u);
+	UART0-&gt;BDL = UART_BDL_SBR(UART_SBR_VAL);
+	//TASK 9  re + rie (refman 753)
+	UART0-&gt;C2 = UART_C2_RIE_MASK | UART_C2_RE_MASK;
+
+	while (1) {
+		wdog_refresh();
+	}
+	return 0;
+}</code></pre>
+</details>
+</div>
+
+<div class="card wide" id="ex-b">
+<h3>Örnek B — project_example.c (BTN4 → LED sayacı; POT2 → kırmızı LED PWM; sayaç UART0'a yazılır)</h3>
+<div class="tw"><table>
+<thead><tr><th>Görev</th><th>İstenen</th><th>Satır</th><th>Gerekçe</th></tr></thead>
+<tbody>
+<tr><td>1 <span class="pg">762</span></td><td>9600 Bd için SBR (modül saati 48 MHz)</td><td><code>#define UART_SBR_VAL 313u</code></td><td>48e6/(16·9600) = 312.5 → 313 (9585 Bd, −%0.16); 312 de aynı hata (+%0.16). Şablon sabiti <code>UART_SBR_9600BD_CLK48M</code> = 313. BDH ← 313&gt;&gt;8 = 1, BDL ← 0x39.</td></tr>
+<tr><td>2 <span class="pg">186</span></td><td>BTN4 kesme bayrağını sil</td><td><code>PORTA-&gt;ISFR = 1ul &lt;&lt; 13u;</code></td><td>BTN4 = PTA13 (<code>IOIND_BTN4</code> 13). w1c; yalnız bit 13, diğer pinlerin bayrağına dokunmaz. Silinmezse ISR sonsuz döngü.</td></tr>
+<tr><td>3 <span class="pg">728</span></td><td>UART0'da yalnız verici açık kalsın</td><td><code>UART0-&gt;C2 = UART_C2_TE_MASK;</code></td><td>Mesaj bitti: TIE=0 yapılır (TDRE hep 1 olduğu için TIE açık kalsa ISR durmaz), TE=1 kalır. main/ISR'deki <code>C2 &amp; TIE</code> testi “gönderim sürüyor mu” bayrağı.</td></tr>
+<tr><td>4 <span class="pg">465</span></td><td>16 bit + asenkron saat ADACK</td><td><code>ADC0-&gt;CFG1 = ADC_CFG1_MODE(3u) | ADC_CFG1_ADICLK(3u);</code></td><td>MODE 11 = 16 bit SE, ADICLK 11 = ADACK (<span class="pg">466</span>). Sonuç 0..65535, MOD reset 0xFFFF ile tam duty aralığı.</td></tr>
+<tr><td>5 <span class="pg">555</span></td><td>TPM2 kanal 0 edge-aligned PWM, high-true</td><td><code>TPM2-&gt;CONTROLS[0].CnSC = TPM_CnSC_MSB_MASK | TPM_CnSC_ELSB_MASK;</code></td><td>Tablo 31-34: CPWMS=0, MSB:MSA = 10, ELSB:ELSA = 10 → EPWM high-true (eşleşmede 0, taşmada 1). Pin PTB18 MUX 3 = TPM2_CH0.</td></tr>
+<tr><td>6 <span class="pg">183</span></td><td>BTN4 PCR: düşen kenar kesmesi + GPIO</td><td><code>PORTA-&gt;PCR[13] = PORT_PCR_IRQC(10u) | PORT_PCR_MUX(1u);</code></td><td>IRQC 1010 = düşen kenarda kesme (<span class="pg">184</span>), MUX 001 = GPIO. Buton aktif düşük (pull-up + GND) → basış = düşen kenar.</td></tr>
+</tbody></table></div>
+<details><summary>Akış ve olası sorular</summary>
+<ul>
+<li><b>TPM2 overflow ISR</b>: SC'yi TOF dahil yeniden yazar (TOF w1c) ve <code>ADC0-&gt;SC1[0] = AIEN | ADCH(12)</code> ile POT2 dönüşümünü yazılımla başlatır (SC2 ADTRG=0). Ana ayar PS(2) = /4 → 48e6/4/65536 ≈ 183 Hz.</li>
+<li>ISR'deki <code>TPM_SC_PS(4)</code>: PS alanı sayaç çalışırken (CMOD≠0) yazma korumalı → etkisiz kalır, /4 sürer <span class="pg">553</span>.</li>
+<li><b>ADC0 ISR</b>: <code>TPM2-&gt;CONTROLS[0].CnV = ADC0-&gt;R[0]</code>; R okuması COCO'yu siler.</li>
+<li>High-true PWM + aktif düşük kırmızı LED → CnV büyüdükçe LED <i>sönükleşir</i> (görev high-true istiyor; LED'e göre ters).</li>
+<li><b>PORTA ISR</b>: flag sil → <code>led_bindisp(++led_val)</code> → UART meşgul değilse (TIE=0) mesajı hazırla (<code>TERM_CU_OFF</code>, <code>TERM_CUP(1,1)</code>, sayı, <code>TERM_EL</code>) → <code>C2 = TIE | TE</code> ile gönderimi başlat.</li>
+<li><b>UART0 ISR</b>: <code>S1</code> oku, sıradaki baytı D'ye yaz; bitince Görev 3.</li>
+<li>Öncelikler: TPM2 ve ADC0 = 2, PORTA ve UART0 = 3 (daha düşük). UART0 yalnız TX: PTA2 MUX 2.</li>
+<li>ADC'yi neden ADACK: bus'tan bağımsız asenkron saat; Görev 4 bunu açıkça istiyor.</li>
+</ul></details>
+<details><summary>Tam çözüm kodu</summary>
+<pre><code>#include "MKL25Z4.h"
+#include "wdog.h"
+#include "led.h"
+#include "print.h"
+#include "str.h"
+#include "term.h"
+
+#define TPM2_EXPT_PRI			2
+#define ADC0_EXPT_PRI			2
+#define PORTA_EXPT_PRI			3
+#define UART0_EXPT_PRI			3
+
+//TASK 1  sbr for 9600 Bd (module clock = 48 MHz), refman 762
+#define UART_SBR_VAL			313u
+
+#define MSG_LEN_LIM				64
+
+uint8_t led_val;
+char msg[MSG_LEN_LIM];
+uint8_t msg_len, msg_ind;
+
+void __attribute__ ((interrupt)) TPM2_IRQHandler(void)
+{
+	TPM2-&gt;SC = TPM_SC_TOF_MASK | TPM_SC_TOIE_MASK | TPM_SC_CMOD(1) | TPM_SC_PS(4);
+	ADC0-&gt;SC1[0] = ADC_SC1_AIEN_MASK | ADC_SC1_ADCH(12);
+}
+
+void __attribute__ ((interrupt)) ADC0_IRQHandler(void)
+{
+	TPM2-&gt;CONTROLS[0].CnV = ADC0-&gt;R[0];
+}
+
+void __attribute__ ((interrupt)) PORTA_IRQHandler(void)
+{
+	//TASK 2  clear btn4 interrupt flag, refman 186
+	PORTA-&gt;ISFR = 1ul &lt;&lt; 13u;
+
+	led_bindisp(++led_val);
+
+	if (UART0-&gt;C2 &amp; UART_C2_TIE_MASK) {
+		return;
+	}
+
+	msg_len = 0;
+	msg_len += strcpy(&amp;msg[msg_len], TERM_CU_OFF);
+	msg_len += strcpy(&amp;msg[msg_len], TERM_CUP(1,1));
+	msg_len += print_udec(&amp;msg[msg_len], led_val);
+	msg_len += strcpy(&amp;msg[msg_len], TERM_EL(TERM_EL_ARG_CUR_TO_END));
+
+	msg_ind = 0;
+	UART0-&gt;C2 = UART_C2_TIE_MASK | UART_C2_TE_MASK;
+}
+
+void __attribute__ ((interrupt)) UART0_IRQHandler(void)
+{
+	UART0-&gt;S1;
+
+	if (msg_ind &lt; msg_len) {
+		UART0-&gt;D = msg[msg_ind++];
+	} else {
+		//TASK 3  transmitter only (TIE off), refman 728
+		UART0-&gt;C2 = UART_C2_TE_MASK;
+	}
+}
+
+int main(void)
+{
+	wdog_init(WDOG_CONF_LPOCLK_1024_CYCLES);
+
+	led_init();
+
+	NVIC_SetPriority(ADC0_IRQn, ADC0_EXPT_PRI);
+	NVIC_EnableIRQ(ADC0_IRQn);
+
+	//TASK 4  16 bit + adack, refman 465
+	ADC0-&gt;CFG1 = ADC_CFG1_MODE(3u) | ADC_CFG1_ADICLK(3u);
+
+	NVIC_SetPriority(TPM2_IRQn, TPM2_EXPT_PRI);
+	NVIC_EnableIRQ(TPM2_IRQn);
+
+	PORTB-&gt;PCR[18] = PORT_PCR_MUX(3);
+
+	//TASK 5  tpm2 ch0 edge aligned pwm, high true, refman 555
+	TPM2-&gt;CONTROLS[0].CnSC = TPM_CnSC_MSB_MASK | TPM_CnSC_ELSB_MASK;
+
+	TPM2-&gt;SC = TPM_SC_TOIE_MASK | TPM_SC_CMOD(1) | TPM_SC_PS(2);
+
+	PORTA-&gt;PCR[2] = PORT_PCR_MUX(2);
+
+	NVIC_SetPriority(UART0_IRQn, UART0_EXPT_PRI);
+	NVIC_EnableIRQ(UART0_IRQn);
+
+	UART0-&gt;BDH = UART_BDH_SBR(UART_SBR_VAL &gt;&gt; 8);
+	UART0-&gt;BDL = UART_BDL_SBR(UART_SBR_VAL);
+	UART0-&gt;C2 = UART_C2_TE_MASK;
+
+	NVIC_SetPriority(PORTA_IRQn, PORTA_EXPT_PRI);
+	NVIC_EnableIRQ(PORTA_IRQn);
+
+	//TASK 6  btn4: falling edge irq + gpio, refman 183
+	PORTA-&gt;PCR[13] = PORT_PCR_IRQC(10u) | PORT_PCR_MUX(1u);
+
+	while (1) {
+		wdog_refresh();
+	}
+
+	return 0;
+}</code></pre>
+</details>
+</div>
+
+<div class="card wide" id="ex-gen">
+<h3>Benzer görev kalıpları (hazır cevap)</h3>
+<div class="tw"><table>
+<thead><tr><th>Görev cümlesi</th><th>Satır</th></tr></thead>
+<tbody>
+<tr><td>clear btnN interrupt flag</td><td>BTN1 <code>PORTA-&gt;ISFR = 1ul &lt;&lt; 4u;</code> · BTN2 <code>1ul &lt;&lt; 5u</code> · BTN3 <code>1ul &lt;&lt; 12u</code> · BTN4 <code>1ul &lt;&lt; 13u</code></td></tr>
+<tr><td>set BTNn PCR for interrupt on rising / falling / either edge + GPIO</td><td><code>PORTA-&gt;PCR[pin] = PORT_PCR_IRQC(n) | PORT_PCR_MUX(1u);</code> — n: 9 yükselen, 10 düşen, 11 her iki kenar (tek değer yaz, OR'lama)</td></tr>
+<tr><td>turn ledN on / off / toggle</td><td><code>GPIOx-&gt;PCOR</code> / <code>PSOR</code> / <code>PTOR = 1ul &lt;&lt; pin;</code> (LED tablosu)</td></tr>
+<tr><td>set ledN as output</td><td><code>GPIOx-&gt;PDDR |= 1ul &lt;&lt; pin; PORTx-&gt;PCR[pin] = PORT_PCR_MUX(1u);</code></td></tr>
+<tr><td>enable transmitter / receiver / both (+irq)</td><td><code>UART0-&gt;C2 = UART_C2_TE_MASK;</code> / <code>UART_C2_RIE_MASK | UART_C2_RE_MASK</code> / <code>UART_C2_RIE_MASK | UART_C2_TE_MASK | UART_C2_RE_MASK</code></td></tr>
+<tr><td>start interrupt-driven transmission</td><td><code>UART0-&gt;C2 = UART_C2_TIE_MASK | UART_C2_TE_MASK;</code></td></tr>
+<tr><td>set sbr for X Bd</td><td>48 MHz: SBR = 3 000 000 / X · 24 MHz: SBR = 1 500 000 / X (yuvarla)</td></tr>
+<tr><td>set timer period / load value of pitN</td><td><code>PIT-&gt;CHANNEL[N].LDVAL = 24000000ul / f - 1u;</code></td></tr>
+<tr><td>enable pitN timer (+interrupt)</td><td><code>PIT-&gt;CHANNEL[N].TCTRL = PIT_TCTRL_TIE_MASK | PIT_TCTRL_TEN_MASK;</code></td></tr>
+<tr><td>clear pit flag</td><td><code>PIT-&gt;CHANNEL[N].TFLG = PIT_TFLG_TIF_MASK;</code></td></tr>
+<tr><td>set tpmN clock mode + prescaler /P (+ overflow irq)</td><td><code>TPMn-&gt;SC = TPM_SC_CMOD(1u) | TPM_SC_PS(log2 P)</code> (<code>| TPM_SC_TOIE_MASK</code>)</td></tr>
+<tr><td>set tpm channel for EPWM high-true / low-true</td><td><code>CnSC = TPM_CnSC_MSB_MASK | TPM_CnSC_ELSB_MASK</code> / <code>| TPM_CnSC_ELSA_MASK</code></td></tr>
+<tr><td>set input capture on falling edge with interrupt</td><td><code>CnSC = TPM_CnSC_CHIE_MASK | TPM_CnSC_ELSB_MASK</code></td></tr>
+<tr><td>set tpm period / modulo</td><td><code>TPMn-&gt;MOD = N - 1u;</code></td></tr>
+<tr><td>set B-bit quantisation, clock div D, clock source</td><td><code>ADC0-&gt;CFG1 = ADC_CFG1_ADIV(d) | ADC_CFG1_MODE(m) | ADC_CFG1_ADICLK(c);</code> (m: 8→0, 12→1, 10→2, 16→3)</td></tr>
+<tr><td>set interrupt enable and potN as input</td><td><code>ADC0-&gt;SC1[0u] = ADC_SC1_AIEN_MASK | ADC_SC1_ADCH(11u /* 12u */);</code></td></tr>
+<tr><td>set hardware trigger</td><td><code>ADC0-&gt;SC2 = ADC_SC2_ADTRG_MASK;</code> + SOPT7</td></tr>
+<tr><td>set continuous conversion / averaging</td><td><code>ADC0-&gt;SC3 = ADC_SC3_ADCO_MASK;</code> / <code>ADC_SC3_AVGE_MASK | ADC_SC3_AVGS(3u)</code></td></tr>
+<tr><td>set priority and enable irq</td><td><code>NVIC_SetPriority(X_IRQn, p); NVIC_EnableIRQ(X_IRQn);</code></td></tr>
+</tbody></table></div>
+</div>
+
+</div>
+</section>
+
+<!-- ================================================================ DEMOLAR -->
+<section id="demo">
+<h2>Demo özetleri (src/demo/…)</h2>
+<div class="grid">
+
+<div class="card" id="d-gpio">
+<h3>gpio/ — GPIO temelleri</h3>
+<div class="tw"><table><thead><tr><th>Dosya</th><th>Ne yapar · kilit satır</th></tr></thead><tbody>
+<tr><td>gpio_pdir.c</td><td>J9 (PTE21) girişini okur, yeşil LED'e aktarır. <code>if (GPIO_J9-&gt;PDIR &amp; IOMASK_J9) GPIO_LEDG-&gt;PSOR = IOMASK_LEDG;</code></td></tr>
+<tr><td>gpio_pdor.c</td><td>J8'de PDOR okuma-değiştir-yaz ile kare dalga. <code>GPIO_J8-&gt;PDOR |= IOMASK_J8;</code> / <code>&amp;= ~IOMASK_J8</code></td></tr>
+<tr><td>gpio_psor_pcor.c</td><td>Aynısı, atomik PSOR/PCOR ile.</td></tr>
+<tr><td>gpio_ptor.c</td><td>J8'de PTOR ile en hızlı toggle. <code>GPIO_J8-&gt;PTOR = IOMASK_J8;</code></td></tr>
+<tr><td>gpio_pullup.c</td><td>İç pull-up + PDDR ile 0 / Hi-Z (açık-drenaj benzeri). <code>PCR = MUX(1) | PORT_PCR_PE_MASK | PORT_PCR_PS_MASK;</code></td></tr>
+<tr><td>gpio_rgbsw.c</td><td>BTN1 yoklama + kenar algılama, R→G→B. <code>new = GPIOA-&gt;PDIR &amp; (1ul &lt;&lt; 4u); if (old &amp;&amp; !new) ...</code></td></tr>
+</tbody></table></div>
+</div>
+
+<div class="card" id="d-irq">
+<h3>irq/ ve tmr/ — kesme ve zamanlayıcılar</h3>
+<div class="tw"><table><thead><tr><th>Dosya</th><th>Ne yapar · kilit satır</th></tr></thead><tbody>
+<tr><td>irq_btn.c</td><td>BTN1 düşen kenar → kırmızı LED çevir. <code>PORT_BTN1-&gt;ISFR = IOMASK_BTN1;</code> <code>PCR = PORT_PCR_IRQC(10) | MUX(1)</code></td></tr>
+<tr><td>irq_pit_simple.c</td><td>PIT0 1 s kesmesi → LEDR toggle. <code>LDVAL = 24000000ul - 1u;</code> <code>TCTRL = TIE | TEN</code></td></tr>
+<tr><td>irq_pit.c</td><td>PIT0 1 s, PIT1 0.75 s; tek ISR'de TIF kontrolüyle ayırır.</td></tr>
+<tr><td>irq_systick.c</td><td>SysTick 0.5 s (3 MHz, LOAD 1 499 999) → <code>led_bindisp(++v)</code>.</td></tr>
+<tr><td>irq_lptmr.c</td><td>LPTMR 0.5 s (8 MHz/256, CMR 15624) kesmesi; ISR <code>CSR = TCF | TIE | TEN</code>. Önce <code>NVIC_ClearPendingIRQ</code>.</td></tr>
+<tr><td>tmr_pit.c</td><td>PIT iki kanal, yoklama (TIF) ile LED toggle.</td></tr>
+<tr><td>tmr_systick.c</td><td>COUNTFLAG yoklama.</td></tr>
+<tr><td>tmr_lptmr.c</td><td>TCF yoklama; <code>CSR = TCF | TEN</code> ile sil.</td></tr>
+<tr><td>reg/reg_basic.c</td><td>En yalın örnek: PTB18 toggle + boş döngü.</td></tr>
+</tbody></table></div>
+</div>
+
+<div class="card" id="d-tpm">
+<h3>tpm/ — PWM, input capture</h3>
+<div class="tw"><table><thead><tr><th>Dosya</th><th>Ne yapar · kilit satır</th></tr></thead><tbody>
+<tr><td>tpm_pwm_led.c</td><td>POT1 (8 bit) → kırmızı LED PWM, low-true, MOD 254, /2 (≈94 kHz). <code>CnSC = MSB | ELSA</code></td></tr>
+<tr><td>tpm_pwm_bnc.c</td><td>POT1 → J12 (TPM0_CH2) high-true PWM. <code>CnSC = MSB | ELSB</code></td></tr>
+<tr><td>tpm_pwm_irq_led.c</td><td>TPM2 overflow ISR; 1875 taşmada bir CnV++ (50 Hz rampa). <code>TPM2-&gt;SC = TPM_SC_TOF_MASK | TPM_SC_COMPVAL;</code></td></tr>
+<tr><td>tpm_pwm_irq_bnc.c</td><td>Aynısı J12'de (TPM0).</td></tr>
+<tr><td>tpm_pwm_led_adctrg.c</td><td>TPM1 CH0/CH1 software compare (MSA) ADC A/B'yi 10 Hz tetikler; POT1→R, POT2→G. <code>ADC0-&gt;SC1[1u] = AIEN | ADC_CHAN_POT2;</code></td></tr>
+<tr><td>tpm_ic_irq_btn.c</td><td>BTN1 (PTA4 MUX 3 = TPM0_CH1) input capture düşen kenar; TPM saati 8 MHz/8 = 1 µs; taşma sayar. <code>SOPT2 TPMSRC(2)</code>, <code>CnSC = CHIE | ELSB</code></td></tr>
+<tr><td>tpm_ic_irq_temp.c</td><td>TMP05 (PTE31, TPM0_CH4) yüksek/düşük süreyi IC ile ölçer (kenar değiştirir: <code>CnSC = 0;</code> sonra ELSA/ELSB), T = 421 − 751·TH/TL, UART1'e yazar. <code>TPM0-&gt;STATUS = 1ul &lt;&lt; TPMCH_TMP05;</code></td></tr>
+</tbody></table></div>
+</div>
+
+<div class="card" id="d-adc">
+<h3>adc/ — dönüşüm başlatma yolları</h3>
+<div class="tw"><table><thead><tr><th>Dosya</th><th>Ne yapar · kilit satır</th></tr></thead><tbody>
+<tr><td>adc_poll.c</td><td>Sürekli dönüşüm (ADCO) + COCO yoklama → LED çubuk.</td></tr>
+<tr><td>adc_irq_trig_sw.c</td><td>PIT0 100 Hz ISR'si SC1 yazarak dönüşüm başlatır; ADC ISR R okur. <code>ADC0-&gt;SC1[0u] = AIEN | ADC_CHAN_POT1;</code></td></tr>
+<tr><td>adc_irq_trig_sw_dual.c</td><td>ADC ISR'si POT1 bitince POT2'yi başlatır (zincir).</td></tr>
+<tr><td>adc_irq_trig_sw_tconv.c</td><td>Dönüşüm süresini J8 darbesiyle ölçer: 16 bit, ADLSMP, /8, 32 örnek ortalama.</td></tr>
+<tr><td>adc_irq_trig_hw_pit.c</td><td>PIT0 donanım tetik: <code>SC2 = ADTRG</code>, <code>SOPT7 = ALTTRGEN | TRGSEL(PIT0)</code>; PIT'te yalnız TEN.</td></tr>
+<tr><td>adc_irq_trig_hw_tpm.c</td><td>TPM1 CH0/CH1 A/B tetik (SOPT7 varsayılan), R[0]→alt LED'ler, R[1]→üst LED'ler.</td></tr>
+<tr><td>sar.c</td><td>CMP + 6 bit DAC ile yazılımsal SAR (J12 giriş), 6 bit sonuç LED'de. <code>CMP0-&gt;DACCR = DACEN | VOSEL(result | (1u &lt;&lt; bit));</code></td></tr>
+</tbody></table></div>
+</div>
+
+<div class="card" id="d-dac">
+<h3>dac/ ve cmp/</h3>
+<div class="tw"><table><thead><tr><th>Dosya</th><th>Ne yapar · kilit satır</th></tr></thead><tbody>
+<tr><td>dac_lut.c</td><td>PIT0 8 kHz ISR sinüs LUT'unu DAC0'a yazar (J13). <code>DAC0-&gt;C0 = DAC_C0_DACEN_MASK;</code></td></tr>
+<tr><td>dac_lut_buf.c</td><td>DAC 2 elemanlı tampon + PIT HW tetik; top/bottom kesmesi tamponu doldurur.</td></tr>
+<tr><td>dac_lut_dma.c</td><td>TPM0 overflow → DMA → DAC (CPU'suz). <code>DMAMUX ... SOURCE(DMAMUX_SRC_TPM0OVF)</code>, <code>TPM0-&gt;SC = TPM_SC_DMA_MASK | ...</code></td></tr>
+<tr><td>dac_lut_dma_e5746.c</td><td>PIT0 periyodik tetik (TRIG) + always-on kaynak ile DMA → DAC.</td></tr>
+<tr><td>dac_pwm_lut.c</td><td>Sinüs aynı anda DAC'a ve J12 PWM'ine (MOD 4094, /1).</td></tr>
+<tr><td>cmp.c</td><td>DAC sinüs (IN4) vs 6 bit DAC orta (IN7); çıkış J15 (PTC5 ALT6); yükselen kenar kesmesi sayar. ISR: <code>CMP0-&gt;SCR = IER | CFR;</code></td></tr>
+<tr><td>cmp_filt.c</td><td>Aynısı + dijital filtre (<code>CMP0-&gt;FPR = CMP_FPR_FILT_PER(0xFF)</code>, <code>CR0 = FILTER_CNT(7)</code>).</td></tr>
+</tbody></table></div>
+</div>
+
+<div class="card" id="d-dma">
+<h3>dma/</h3>
+<div class="tw"><table><thead><tr><th>Dosya</th><th>Ne yapar · kilit satır</th></tr></thead><tbody>
+<tr><td>dma_basic.c</td><td>memcpy/memset: START bitiyle yazılım başlatma ve always-on kaynak (ALWEN) ile istek; DMA0..3 ISR zinciri.</td></tr>
+<tr><td>dma_gpio.c</td><td>TPM0 overflow DMA'sı maskeyi <code>GPIOB-&gt;PTOR</code>'a yazar → LED CPU'suz yanıp söner (8 MHz/128, MOD 31250).</td></tr>
+<tr><td>dma_singen.c</td><td>DAC sinüs DMA + ADC (PIT0 tetik, CV1/CV2 aralık karşılaştırma) sonucu DMA ile <code>TPM0-&gt;MOD</code>'a → frekans POT1 ile.</td></tr>
+<tr><td>dma_spi.c</td><td>SPI0 RX/TX DMA (kaynak 16/17), PTC6/PTC7.</td></tr>
+</tbody></table></div>
+</div>
+
+<div class="card" id="d-uart">
+<h3>uart/ — UART1 (dock RS232, 24 MHz, SBR 13 = 115200)</h3>
+<div class="tw"><table><thead><tr><th>Dosya</th><th>Ne yapar · kilit satır</th></tr></thead><tbody>
+<tr><td>uart_send.c</td><td>TDRE yoklama ile 'A'..'Z'. <code>if (UART1-&gt;S1 &amp; UART_S1_TDRE_MASK) UART1-&gt;D = c;</code></td></tr>
+<tr><td>uart_recv.c</td><td>RDRF yoklama, bayt LED'de. <code>if (UART1-&gt;S1 &amp; UART_S1_RDRF_MASK) led_bindisp(UART1-&gt;D);</code></td></tr>
+<tr><td>uart_irq_send.c</td><td>TIE ile kesmeli gönderim (POT1 değeri); bitince <code>C2 = TE</code>.</td></tr>
+<tr><td>uart_irq_recv.c</td><td>RIE; 't' gelince LEDR çevir. <code>C2 = RIE | RE</code></td></tr>
+<tr><td>uart_irq_recv_send.c</td><td>Tek ISR'de RDRF ve (TIE &amp;&amp; TDRE) ayrımı; r/g/b LED + POT değerleri. <code>UART_C2_COMPVAL = RIE | TE | RE</code></td></tr>
+<tr><td>uart_irq_sync_brk.c</td><td>200 Bd (SBR 7500 @24 MHz), 3 bayt sonra PIT ile boşluk üretir.</td></tr>
+</tbody></table></div>
+</div>
+
+<div class="card" id="d-com">
+<h3>spi/, iic/, sens/, disp/, tsi/</h3>
+<div class="tw"><table><thead><tr><th>Dosya</th><th>Ne yapar · kilit satır</th></tr></thead><tbody>
+<tr><td>spi_rd_wr.c</td><td>SPI1 ivmeölçere yaz/oku (CR4), CS GPIO. <code>SPI1-&gt;C1 = SPI_C1_SPE_MASK | SPI_C1_MSTR_MASK;</code></td></tr>
+<tr><td>spi_acc.c</td><td>İvmeölçer DRDY (PTD6, PORTD düşen kenar) → XYZ oku → UART1'e hex.</td></tr>
+<tr><td>spi_acc_dma.c</td><td>Aynısı DMA ile (UART1 RX/TX + SPI1).</td></tr>
+<tr><td>iic_fram_wr.c</td><td>I2C1 FRAM (0x50) tümünü sıfırlar, 400 kHz; önce bus recovery.</td></tr>
+<tr><td>iic_fram_rd.c</td><td>FRAM okuma: adres yaz → repeated start → oku, 10 kHz.</td></tr>
+<tr><td>iic_fram_rd_wr.c</td><td>4 bayt yaz / geri oku döngüsü.</td></tr>
+<tr><td>iic_fram_meas.c</td><td>POT1 (PIT tetik, 32 ortalama); BTN4 FRAM'e yazar, BTN3 okur → LED + UART1. ISR: <code>if (PORT_BTN3-&gt;ISFR &amp; IOMASK_BTN3) { PORT_BTN3-&gt;ISFR = IOMASK_BTN3; ... }</code></td></tr>
+<tr><td>ppg_graph.c</td><td>I2C1 nabız sensörü (0x57); POT1/POT2 LED akımı (TPM1 tetikli ADC); J12/J13 PWM (12 bit); BTN1 ve sensör INT (PTA16, pull-up) düşen kenar.</td></tr>
+<tr><td>disp_lut.c</td><td>I2C0 ekran (0x3C) iki sinüs çizer.</td></tr>
+<tr><td>tsi_led.c</td><td>Dokunmatik kaydırıcı sol/sağ (TSI 9/10) → kırmızı/yeşil LED. <code>TSI0-&gt;DATA = TSI_DATA_TSICH(9u) | TSI_DATA_SWTS_MASK;</code></td></tr>
+</tbody></table></div>
+</div>
+
+<div class="card" id="d-algo">
+<h3>algo/, asm/</h3>
+<div class="tw"><table><thead><tr><th>Dosya</th><th>Ne yapar</th></tr></thead><tbody>
+<tr><td>algo_blinker.c</td><td>BTNn basılıyken LEDn yanar (<code>btn_get</code>, <code>led_on/off</code>).</td></tr>
+<tr><td>algo_counter.c</td><td>BTN1 kenar sayacı → <code>led_bindisp</code>.</td></tr>
+<tr><td>algo_factorial.c</td><td>BTN1 ile n gir, BTN2 ile n! (BTN2 basılıyken üst bayt).</td></tr>
+<tr><td>algo_fibonacci.c</td><td>BTN1 ile n, BTN2 → n. Fibonacci.</td></tr>
+<tr><td>algo_random.c</td><td>Serbest sayaç, BTN1 anındaki değer → “rastgele”.</td></tr>
+<tr><td>asm/fib (fib.S, fib_locvar.S)</td><td>Fibonacci C vs Thumb assembly; yerel değişken yığında. <code>push {lr}</code>, <code>bls</code>, <code>str r3, [r0]</code></td></tr>
+<tr><td>asm/bsort (bsort.S, bsort_fptr.S)</td><td>Kabarcık sıralama; karşılaştırma fonksiyon işaretçisiyle.</td></tr>
+<tr><td>asm/research/periph_survey.c + probe.S</td><td>Adres taraması: HardFault işleyicisi hatalı komutu atlar (PC+2), var olan çevre birimleri UART1 DMA ile listelenir.</td></tr>
+</tbody></table></div>
+</div>
+
+<div class="card" id="d-rtos">
+<h3>rtos/ — FreeRTOS (tick 200 Hz, 8 öncelik)</h3>
+<div class="tw"><table><thead><tr><th>Dosya</th><th>Ne yapar</th></tr></thead><tbody>
+<tr><td>rtos_blink.c</td><td>İki görev: LED yanıp sönme + dokunma → RGB (<code>xTaskCreate</code>, <code>vTaskDelay</code>).</td></tr>
+<tr><td>rtos_sched_coop(_alt).c</td><td>İşbirlikçi (PREEMPTION 0): <code>taskYIELD</code>/<code>vTaskDelay</code> yoksa diğer görev çalışmaz.</td></tr>
+<tr><td>rtos_sched_pre_nosl(_alt).c</td><td>Öncelikli, time slicing kapalı: eşit öncelikte ilk görev CPU'yu bırakmaz; yüksek öncelikli LED3 görevi vTaskDelay ile araya girer.</td></tr>
+<tr><td>rtos_sched_pre_sl(_alt).c</td><td>Time slicing açık: eşit öncelikliler tick'te dönüşümlü; <code>vApplicationIdleHook</code> wdog yeniler.</td></tr>
+<tr><td>rtos_evtg(_alt).c</td><td>Event group ile LED sırası (<code>xEventGroupWaitBits</code> → <code>xEventGroupSetBits</code> bir sonrakine).</td></tr>
+<tr><td>rtos_que_sem(_alt).c</td><td>Ölçüm görevleri kuyruğa yazar, yazıcı görev queue set ile bekler → UART1.</td></tr>
+<tr><td>rtos_uart_alt.c</td><td>vcom (UART0 + DMA) ile alınan küçük harfleri büyütüp 4'lü gruplar halinde geri gönderir.</td></tr>
+</tbody></table></div>
+</div>
+
+</div>
+</section>
+
+<!-- ================================================================ SIK HATALAR -->
+<section id="hata">
+<h2>Sık hatalar</h2>
+<div class="grid">
+<div class="card" id="h-1">
+<h3>Bayraklar ve kesmeler</h3>
+<ul>
+<li><b>w1c'yi |= ile yazmak</b>: <code>PORTA-&gt;ISFR |= m</code> / <code>TPM0-&gt;STATUS |= m</code> okunan tüm 1'leri geri yazar → başka bekleyen bayraklar da silinir. <b>= kullan.</b></li>
+<li><b>ISR'de bayrağı silmemek</b>: çıkışta kesme hâlâ bekliyor → ISR durmadan tekrar girer, ana döngü (<code>wdog_refresh</code>) hiç çalışmaz → COP reset.</li>
+<li><b>TPM SC'yi yalnız TOF ile yazmak</b>: <code>TPM2-&gt;SC = TPM_SC_TOF_MASK;</code> CMOD'u 0 yapar → sayaç durur. TOF + aynı CMOD/PS/TOIE yaz ya da STATUS kullan.</li>
+<li><b>LPTMR CSR'de TEN'i unutmak</b>: <code>CSR = TCF</code> → TEN=0 → sayaç sıfırlanır, durur.</li>
+<li><b>UART TIE'yi açık bırakmak</b>: TDRE boşken hep 1 → ISR sonsuz; gönderim bitince <code>C2 = TE</code>.</li>
+<li><b>ADC R okumamak</b>: COCO kalır → AIEN açıksa ISR tekrar girer. ISR'de seçim dışı durumda bile <code>ADC0-&gt;R[0u];</code> oku (örnekte <code>default:</code> dalı).</li>
+<li><b>PIT ISR'de kanal ayırmamak</b>: iki kanal tek vektör; her kanalın TIF'ini ayrı kontrol et.</li>
+<li><b>NVIC'i açıp modülü açmamak</b> (veya tersi): ikisi de gerekli (IRQC/TIE/RIE/TOIE/CHIE/AIEN + NVIC_EnableIRQ).</li>
+<li>Port kesmesi PORTB/C/E'de <b>yok</b>; yalnız PORTA ve PORTD.</li>
+<li>Öncelik: 0 en yüksek, 3 en düşük (tersini söyleme).</li>
+</ul>
+</div>
+<div class="card" id="h-2">
+<h3>PCR, GPIO, LED</h3>
+<ul>
+<li><b>MUX'u unutmak</b>: MUX=0 → pin kapalı/analog; GPIO için <code>MUX(1)</code>. PTA4 reset'te NMI (ALT7) → BTN1 basınca NMI.</li>
+<li><b>PCR'yi = ile yazıp IRQC'yi silmek</b>: <code>PORTA-&gt;PCR[13] = PORT_PCR_MUX(1u);</code> kesme ayarını sıfırlar. Tek alan değiştirmek için: <code>PCR = (PCR &amp; ~PORT_PCR_IRQC_MASK) | PORT_PCR_IRQC(10u);</code>. <code>|=</code> ile farklı bir değer eklemek eski bitlerle OR'lanır (ör. IRQC 9 | 10 = 11!).</li>
+<li><b>PDDR'yi = ile yazmak</b>: diğer pinlerin yönünü bozar; <code>|=</code> / <code>&amp;= ~</code>.</li>
+<li><b>LED polaritesi</b>: aktif düşük → “turn on” = <b>PCOR</b>, “turn off” = <b>PSOR</b>.</li>
+<li><b>Buton polaritesi</b>: basılı = 0; basış = düşen kenar (IRQC 10).</li>
+<li><code>1 &lt;&lt; 31</code> işaretli taşma → <code>1ul &lt;&lt; n</code> yaz.</li>
+<li>PSOR/PCOR/PTOR'a <code>|=</code> gereksiz (salt-yazılır, okuma 0).</li>
+</ul>
+</div>
+<div class="card" id="h-3">
+<h3>Zamanlayıcılar, UART, ADC</h3>
+<ul>
+<li><b>−1'i unutmak</b>: PIT LDVAL, TPM MOD, SysTick LOAD, LPTMR CMR hepsi “N−1”. Sabit N ise −1 kullanılan satırda.</li>
+<li><b>PIT MCR</b>: reset'te MDIS=1 → <code>PIT-&gt;MCR = PIT_MCR_FRZ_MASK;</code> (veya 0) yazmadan PIT saymaz.</li>
+<li><b>PIT saati</b> bus = 24 MHz (48 değil); <b>TPM ve UART0</b> 48 MHz; <b>UART1/2</b> 24 MHz.</li>
+<li><b>TPM PS/CPWMS</b> yalnız CMOD=0 iken yazılır; önce CnSC ve MOD, en son SC.</li>
+<li><b>TPM mod değişimi</b>: önce <code>CnSC = 0</code>, sonra yeni mod.</li>
+<li><b>SBR yuvarlama</b>: en yakın tamsayı; 8191 sınırı; BDH'ye <code>SBR &gt;&gt; 8</code>. BDH/BDL'yi TE/RE açılmadan önce yaz.</li>
+<li><b>UART0 OR</b>: taşma olursa yeni bayt alınmaz; <code>UART0-&gt;S1 = UART0_S1_OR_MASK;</code>.</li>
+<li><b>ADC SC1 yazımı</b>: SW tetikte dönüşümü başlatır ve süreni iptal eder → CFG1/SC2/SC3'ü <i>önce</i>, SC1'i <i>en son</i> yaz.</li>
+<li><b>ADC MODE kodu</b>: 1 = 12 bit, 2 = 10 bit (sıralı değil). 16 bit = 3.</li>
+<li><b>ADCH = 31</b> modülü kapatır; POT1 = 11, POT2 = 12 (ADC_CHAN_POT1/2).</li>
+<li><b>HW tetik</b>: SC2 ADTRG + SOPT7 ALTTRGEN/TRGSEL + tetik kaynağı çalışıyor (PIT TEN) olmalı; PIT'e TIE gerekmez.</li>
+<li><b>Watchdog</b>: uzun döngü/bekleme içinde <code>wdog_refresh()</code> yoksa ≈1 s'de reset.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- ================================================================ BAĞLANTILAR -->
+<section id="link">
+<h2>Bağlantılar</h2>
+<div class="grid">
+<div class="card" id="l-1">
+<h3>Belgeler</h3>
+<ul>
+<li><a href="/media/notes/kl25p80m48sf0rm.pdf" target="_blank">KL25 Sub-Family Reference Manual (KL25P80M48SF0RM, PDF, 4,8 MB)</a> — doğrudan sayfa: <a href="/media/notes/kl25p80m48sf0rm.pdf#page=186" target="_blank">#page=186</a></li>
+</ul>
+<p class="note">PDF'te sayfaya gitmek için adresin sonuna <code>#page=186</code> eklenebilir (tarayıcı PDF görüntüleyicisi). Kısayol: <span class="kbd">/</span> filtre kutusu, <span class="kbd">Esc</span> temizle.</p>
+</div>
+</div>
+</section>
+
+</main>
+<script type="module" src="/_astro/kl25z.astro_astro_type_script_index_0_lang.B7tKrC8z.js"></script></body></html>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://inteera.github.io/sitemap-index.xml
